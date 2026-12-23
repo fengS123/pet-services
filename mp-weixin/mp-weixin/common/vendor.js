@@ -4231,6 +4231,31 @@ var _index = __webpack_require__(/*! ../../utils/index.js */ 29);function _inter
     this.getMenuItemTop();
   },
   onLoad: function onLoad(options) {
+    // 自动同步服务分类侧边栏：管理端新增/修改/删除分类后无需反复重载小程序。
+    var _petSidebarThis = this;
+    if (!this._petSidebarReloadTimer) {
+      this._petSidebarReloadTimer = setInterval(function () {
+        (0, _api.getCategoryList)().then(function (res) {
+          if (!res || res.code !== 1 || !Array.isArray(res.data)) return;
+          var oldList = _petSidebarThis.typeListData || [];
+          var oldSig = oldList.map(function (c) { return [c.id, c.name, c.type, c.sort].join(':'); }).join('|');
+          var newSig = res.data.map(function (c) { return [c.id, c.name, c.type, c.sort].join(':'); }).join('|');
+          if (oldSig === newSig) return;
+          var selectedId = _petSidebarThis.rightIdAndType && _petSidebarThis.rightIdAndType.id;
+          var nextIndex = 0;
+          if (selectedId) {
+            for (var i = 0; i < res.data.length; i++) {
+              if (res.data[i].id === selectedId) { nextIndex = i; break; }
+            }
+          }
+          _petSidebarThis.typeListData = res.data;
+          _petSidebarThis.typeIndex = nextIndex;
+          if (res.data[nextIndex]) _petSidebarThis.getDishListDataes(res.data[nextIndex], nextIndex);
+          else _petSidebarThis.dishListData = [];
+        });
+      }, 5000);
+    }
+
 
     uni.onNetworkStatusChange(function (res) {
       if (res.isConnected == false) {
@@ -4252,6 +4277,12 @@ var _index = __webpack_require__(/*! ../../utils/index.js */ 29);function _inter
     // 
     // this.phoneData=splitMobile('15200000001')
 
+  },
+  onUnload: function onUnload() {
+    if (this._petSidebarReloadTimer) {
+      clearInterval(this._petSidebarReloadTimer);
+      this._petSidebarReloadTimer = null;
+    }
   },
   onShow: function onShow() {
     // 有sessionId免授权

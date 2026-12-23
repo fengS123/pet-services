@@ -82,6 +82,7 @@ public class PetServiceItemServiceImpl implements PetServiceItemService {
     }
 
     @Override
+    @Transactional
     public void delete(List<Long> ids) {
         //如果ids为空，直接返回，不删除任何数据
         if (ids.isEmpty()) {
@@ -125,6 +126,7 @@ public class PetServiceItemServiceImpl implements PetServiceItemService {
      * @return
      * */
     @Override
+    @Transactional
     public void updateWithFlavoring(PetServiceItemDTO dishDTO) {
         PetServiceItem dish = new PetServiceItem();
         dish.setId(dishDTO.getId());

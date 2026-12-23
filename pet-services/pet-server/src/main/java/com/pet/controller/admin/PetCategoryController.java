@@ -10,8 +10,10 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 分类管理
@@ -24,6 +26,8 @@ public class PetCategoryController {
 
     @Autowired
     private PetCategoryService categoryService;
+    @Autowired
+    private RedisTemplate<String, Object> redisTemplate;
 
     /**
      * 新增分类
@@ -35,6 +39,7 @@ public class PetCategoryController {
     public Result<String> save(@RequestBody PetCategoryDTO categoryDTO){
         log.info("新增分类：{}", categoryDTO);
         categoryService.save(categoryDTO);
+        cleanSidebarCaches();
         return Result.success();
     }
 
@@ -61,6 +66,7 @@ public class PetCategoryController {
     public Result<String> deleteById(Long id){
         log.info("删除分类：{}", id);
         categoryService.deleteById(id);
+        cleanSidebarCaches();
         return Result.success();
     }
 
@@ -73,6 +79,7 @@ public class PetCategoryController {
     @ApiOperation("修改分类")
     public Result<String> update(@RequestBody PetCategoryDTO categoryDTO){
         categoryService.update(categoryDTO);
+        cleanSidebarCaches();
         return Result.success();
     }
 
@@ -86,6 +93,7 @@ public class PetCategoryController {
     @ApiOperation("启用禁用分类")
     public Result<String> startOrStop(@PathVariable("status") Integer status, Long id){
         categoryService.startOrStop(status,id);
+        cleanSidebarCaches();
         return Result.success();
     }
 
@@ -99,5 +107,21 @@ public class PetCategoryController {
     public Result<List<PetCategory>> list(Integer type){
         List<PetCategory> list = categoryService.list(type);
         return Result.success(list);
+    }
+
+    /**
+     * 分类名称、排序、状态或归属变化后，清掉首页侧边栏服务项目/套餐的旧缓存。
+     * 参考项目的 dish_* 缓存里带有 categoryName，分类改了而只刷新页面时仍可能读到旧名称。
+     */
+    private void cleanSidebarCaches() {
+        cleanCachePattern("dish_*");
+        cleanCachePattern("setmealCache*");
+    }
+
+    private void cleanCachePattern(String pattern) {
+        Set<String> keys = redisTemplate.keys(pattern);
+        if (keys != null && !keys.isEmpty()) {
+            redisTemplate.delete(keys);
+        }
     }
 }

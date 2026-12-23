@@ -134,8 +134,8 @@
 
   function clearOldPwaCacheOnce() {
     try {
-      if (localStorage.getItem('petUiCacheVersion') === 'pet11') return;
-      localStorage.setItem('petUiCacheVersion', 'pet11');
+      if (localStorage.getItem('petUiCacheVersion') === 'pet12') return;
+      localStorage.setItem('petUiCacheVersion', 'pet12');
     } catch (e) { return; }
     if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -237,9 +237,62 @@
     }
   }
 
+  function refreshActiveAdminList() {
+    if (location.hash.indexOf('#/dashboard') === 0) {
+      refreshDashboard(true);
+      return;
+    }
+    const host = document.querySelector('.app-main .dashboard-container');
+    const vm = host && host.__vue__;
+    if (vm && typeof vm.init === 'function') {
+      try {
+        vm.init();
+      } catch (e) {
+        // 当前页面可能已切换，忽略即可
+      }
+    }
+  }
+
+  function installAdminListAutoRefresh() {
+    // 管理端反复修改分类/服务项目后，强制每次列表 GET 绕过浏览器缓存。
+    if (!window.__petAdminXhrPatched && window.XMLHttpRequest) {
+      const originalOpen = XMLHttpRequest.prototype.open;
+      const cacheableListUrl = /\/api\/(?:category|dish|setmeal|employee|order)\/(?:page|list|conditionSearch)(?:[/?]|$)/;
+      XMLHttpRequest.prototype.open = function (method, url) {
+        let nextUrl = url;
+        if (String(method).toUpperCase() === 'GET' && typeof url === 'string' && cacheableListUrl.test(url)) {
+          nextUrl = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_ts=' + Date.now();
+        }
+        const args = [method, nextUrl];
+        for (let i = 2; i < arguments.length; i++) args.push(arguments[i]);
+        return originalOpen.apply(this, args);
+      };
+      window.__petAdminXhrPatched = true;
+    }
+    // 某些旧页面的成功回调不一定重新查询列表：出现“xxx成功”消息时再主动刷新一次当前列表。
+    if (!window.__petAdminSuccessObserver) {
+      const observer = new MutationObserver(function (mutations) {
+        for (let i = 0; i < mutations.length; i++) {
+          const added = mutations[i].addedNodes;
+          for (let j = 0; j < added.length; j++) {
+            const node = added[j];
+            if (node.nodeType !== 1) continue;
+            const message = node.matches && node.matches('.el-message--success')
+              ? node
+              : (node.querySelector && node.querySelector('.el-message--success'));
+            if (message) setTimeout(refreshActiveAdminList, 550);
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      window.__petAdminSuccessObserver = observer;
+    }
+  }
+
   function boot() {
     initLightbox();
     clearOldPwaCacheOnce();
+    installAdminListAutoRefresh();
     document.addEventListener('click', function (e) {
       const img = e.target.closest ? e.target.closest('img') : null;
       if (!img) return;
