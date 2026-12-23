@@ -79,10 +79,7 @@ button, input, select, textarea { font-family: inherit; }
 .app-wrapper[data-v-3f00f1c9] { min-width: 1160px !important; }
 .app-main[data-v-27af5466], .app-main[data-v-3f00f1c9] {
   height: calc(100% - 64px);
-  background-color: var(--pet-cream) !important;
-  background-image: url('../img/paw-pattern-coral.svg') !important;
-  background-size: 260px 260px !important;
-  background-attachment: local;
+  background-color: #fbfaf7 !important;
 }
 
 /* ---------- 侧边栏：森林绿 + 奶油白 Logo 卡片 ---------- */
@@ -144,9 +141,9 @@ button, input, select, textarea { font-family: inherit; }
 .dashboard-container { margin: 24px !important; padding: 0 !important; }
 .dashboard-container .container {
   border-radius: 26px !important;
-  border: 1px solid #f8e5d7 !important;
-  background: rgba(255, 255, 255, .94) !important;
-  box-shadow: var(--pet-shadow) !important;
+  border: 1px solid #f0ebe6 !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 26px rgba(125, 103, 89, .06) !important;
   padding: 26px 28px !important;
 }
 .dashboard-container.home .container { padding: 24px !important; margin-bottom: 22px !important; }
@@ -157,9 +154,9 @@ button, input, select, textarea { font-family: inherit; }
 /* 顶部营业数据卡片 */
 .dashboard-container .overviewBox ul li, .dashboard-container .homecon .overviewBox li {
   border-radius: 20px !important;
-  border: 1px solid #ffe4d2;
-  background: linear-gradient(135deg, #fff7ee, #fffdf9) !important;
-  box-shadow: 0 8px 20px rgba(178, 117, 82, .06);
+  border: 1px solid #f1e7df;
+  background: #ffffff !important;
+  box-shadow: none;
   padding: 20px 22px !important;
 }
 .overviewBox ul .num { color: #e85c3a !important; font-weight: 800 !important; }
@@ -168,23 +165,22 @@ button, input, select, textarea { font-family: inherit; }
 .orderviewBox ul li {
   min-width: 0;
   border-radius: 20px !important;
-  border: 1px solid #ffe4d2 !important;
-  background: linear-gradient(135deg, #fff6ed, #fffdf9) !important;
-  box-shadow: 0 8px 18px rgba(178, 117, 82, .06);
+  border: 1px solid #f1e7df !important;
+  background: #ffffff !important;
+  box-shadow: none;
   color: #6b4b3c !important;
   padding: 18px 18px !important;
 }
-.orderviewBox ul li:nth-child(2n) { background: linear-gradient(135deg, #eef9f4, #fbfffd) !important; border-color: #d5eee4 !important; }
 .orderviewBox ul li.add {
-  background: linear-gradient(135deg, #ff9b77, #f26743) !important;
-  color: #ffffff !important;
-  border-color: transparent !important;
+  background: #fff3eb !important;
+  color: #c05a36 !important;
+  border-color: #ffd9c5 !important;
   border-radius: 22px !important;
-  box-shadow: 0 10px 24px rgba(242, 103, 67, .25) !important;
+  box-shadow: none !important;
 }
-.orderviewBox ul li.add p { color: #ffffff !important; font-weight: 600; }
+.orderviewBox ul li.add p { color: #c05a36 !important; font-weight: 600; }
 .orderviewBox ul .num { font-weight: 800 !important; color: #e85c3a !important; }
-.orderviewBox ul li.add .num { color: #ffffff !important; }
+.orderviewBox ul li.add .num { color: #d65e3a !important; }
 
 /* ---------- Element UI 组件统一 ---------- */
 .el-card { border-radius: 22px !important; border: 1px solid #f7e4d6 !important; box-shadow: var(--pet-shadow) !important; }
@@ -229,3 +225,57 @@ button, input, select, textarea { font-family: inherit; }
   .login-box img { display: none; }
   .login-form { width: 100% !important; border-radius: 26px !important; padding: 28px 20px !important; }
 }
+
+/* ---------- 营业状态：更清晰的胶囊状态与设置入口 ---------- */
+.navbar .businessBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin-left: 12px;
+  padding: 0 14px 0 30px;
+  border-radius: 999px;
+  background: #e6f8f1;
+  color: #247f6c !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.navbar .businessBtn::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #2fb39a;
+  box-shadow: 0 0 0 3px rgba(47, 179, 154, .15);
+}
+.navbar .businessBtn.closing {
+  background: #fff0e4;
+  color: #b45a38 !important;
+}
+.navbar .businessBtn.closing::before {
+  background: #e67e55;
+  box-shadow: 0 0 0 3px rgba(230, 126, 85, .15);
+}
+.navbar .navicon.operatingState {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #fff4e9;
+  color: #ad5a39 !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.navbar .navicon.operatingState:hover { background: #ffe4d2; color: #9c4828 !important; transform: translateY(-1px); }
+.navbar .navicon.operatingState i { margin-right: 6px; }
+.el-radio__input.is-checked .el-radio__inner { border-color: #ff8660 !important; background: #ff8660 !important; }
+.el-radio__input.is-checked + .el-radio__label { color: #b95736 !important; font-weight: 700; }
+.el-radio__label { line-height: 24px; }
+.el-dialog__footer .el-button--primary { min-width: 88px; }

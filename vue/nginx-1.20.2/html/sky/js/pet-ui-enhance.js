@@ -118,8 +118,54 @@
     menu.appendChild(li);
   }
 
+  function showPetNotice(message) {
+    let el = document.getElementById('pet-ui-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pet-ui-toast';
+      el.className = 'pet-ui-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+  }
+
+  function clearOldPwaCacheOnce() {
+    try {
+      if (localStorage.getItem('petUiCacheVersion') === 'pet5') return;
+      localStorage.setItem('petUiCacheVersion', 'pet5');
+    } catch (e) { return; }
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) { reg.unregister(); });
+      }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) { keys.forEach(function (key) { caches.delete(key); }); }).catch(function () {});
+    }
+  }
+
+  // 工作台无感刷新：进入页面、返回窗口、切换回工作台以及停留时自动重新拉取数据，无需手动 F5
+  let lastDashboardRefresh = 0;
+  function refreshDashboard(force) {
+    if (location.hash.indexOf('#/dashboard') !== 0) return;
+    if (!force && Date.now() - lastDashboardRefresh < 5000) return;
+    const host = document.querySelector('.dashboard-container');
+    const vm = host && host.__vue__;
+    if (!vm || typeof vm.init !== 'function') return;
+    lastDashboardRefresh = Date.now();
+    try {
+      vm.init();
+    } catch (e) {
+      // 页面切换过程中实例可能已被销毁，忽略即可
+    }
+  }
+
   function boot() {
     initLightbox();
+    clearOldPwaCacheOnce();
     document.addEventListener('click', function (e) {
       const img = e.target.closest ? e.target.closest('img') : null;
       if (!img) return;
@@ -138,6 +184,26 @@
     ensureSidebarEntry();
     const timer = setInterval(ensureSidebarEntry, 1200);
     setTimeout(function () { clearInterval(timer); }, 30000);
+    setInterval(function () {
+      if (!document.hidden) refreshDashboard(false);
+    }, 8000);
+    window.addEventListener('focus', function () { refreshDashboard(true); });
+    window.addEventListener('hashchange', function () {
+      setTimeout(function () { refreshDashboard(true); }, 100);
+      setTimeout(function () { refreshDashboard(true); }, 1000);
+    });
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest && e.target.closest('.el-dialog__footer .el-button--primary');
+      if (!btn) return;
+      const dialog = btn.closest('.el-dialog__wrapper') || btn.closest('.el-dialog');
+      if (!dialog || dialog.innerText.indexOf('营业状态设置') < 0) return;
+      setTimeout(function () {
+        const statusEl = document.querySelector('.navbar .businessBtn');
+        const nextStatus = statusEl ? statusEl.innerText.trim() : '';
+        if (nextStatus) showPetNotice('营业状态已更新为：' + nextStatus);
+        refreshDashboard(true);
+      }, 700);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

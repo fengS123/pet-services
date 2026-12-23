@@ -8,20 +8,20 @@ button::after { border: none; }
 
 /* 首页 */
 .home_content .restaurant_info_box {
-  background: linear-gradient(180deg, #FFD2B8 0%, #FFF4E9 58%, #FFF8F0 100%) !important;
+  background: linear-gradient(180deg, #FFEADA 0%, #FFF8F1 44%, #FFFBF7 100%) !important;
 }
 .home_content .restaurant_info_box .restaurant_info {
-  top: 14rpx !important;
-  border-radius: 32rpx !important;
-  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F2 100%) !important;
-  border: 2rpx solid #FFE6D4 !important;
-  box-shadow: 0 16rpx 44rpx rgba(224, 122, 77, .17) !important;
-  padding: 22rpx 24rpx 26rpx !important;
+  top: 12rpx !important;
+  border-radius: 28rpx !important;
+  background: #FFFFFF !important;
+  border: 2rpx solid #F6E6DB !important;
+  box-shadow: 0 10rpx 30rpx rgba(109, 72, 48, .08) !important;
+  padding: 16rpx 20rpx 18rpx !important;
 }
 .home_content .restaurant_info_box .restaurant_info .info_top {
   align-items: center;
   border-bottom: 2rpx dashed #FFE0CD !important;
-  padding-bottom: 16rpx !important;
+  padding-bottom: 10rpx !important;
 }
 .home_content .restaurant_info_box .restaurant_info .info_top .info_top_right .right_title text {
   font-size: 38rpx !important;
@@ -35,7 +35,7 @@ button::after { border: none; }
   padding: 0 18rpx !important;
   margin-left: 14rpx;
   border-radius: 999rpx !important;
-  background: linear-gradient(135deg, #57C9AE, #2EA48E) !important;
+  background: #52B8A0 !important;
   color: #FFFFFF !important;
   font-size: 20rpx !important;
   font-weight: 600;
@@ -57,9 +57,11 @@ button::after { border: none; }
   font-size: 22rpx !important;
 }
 .home_content .restaurant_menu_list .type_list {
-  background: #FFF0E3 !important;
+  background: #F7F4F1 !important;
   border-top-right-radius: 28rpx;
+  padding-top: 176rpx !important;
 }
+.home_content .restaurant_menu_list .vegetable_order_list { padding-top: 176rpx !important; }
 .home_content .restaurant_menu_list .type_list .type_item {
   color: #8D6B5B !important;
   font-weight: 600;
@@ -72,7 +74,7 @@ button::after { border: none; }
   box-shadow: 6rpx 0 18rpx rgba(232, 123, 77, .11);
 }
 .home_content .restaurant_menu_list .type_list .active::after {
-  background: #FFF0E3 !important;
+  background: #F7F4F1 !important;
 }
 .home_content .restaurant_menu_list .vegetable_order_list {
   background: #FFFFFF !important;
@@ -102,18 +104,18 @@ button::after { border: none; }
   height: 54rpx !important;
   line-height: 54rpx !important;
   border-radius: 999rpx !important;
-  background: linear-gradient(135deg, #FF9A76, #FF7043) !important;
+  background: #FF8660 !important;
   color: #FFFFFF !important;
   font-size: 23rpx !important;
   font-weight: 600;
 }
 .home_content .footer_order_buttom {
-  background: linear-gradient(135deg, #52372E, #2D211D) !important;
+  background: #3F332D !important;
   border: 2rpx solid rgba(255, 255, 255, .08);
-  box-shadow: 0 12rpx 32rpx rgba(77, 44, 32, .28) !important;
+  box-shadow: 0 8rpx 24rpx rgba(77, 44, 32, .18) !important;
 }
 .home_content .footer_order_buttom .order_but {
-  background: linear-gradient(135deg, #FF9A76, #F26743) !important;
+  background: #FF8660 !important;
   color: #FFFFFF !important;
   font-weight: 700;
   border-radius: 40rpx;
@@ -124,9 +126,9 @@ button::after { border: none; }
 .my-center.data-v-0be17cc6 { background: #FFF8F0 !important; }
 .my-center { height: auto !important; min-height: 100vh; padding-bottom: 30rpx; }
 .my-center .my_info {
-  background: linear-gradient(135deg, #FFB28E, #FF8767) !important;
+  background: #FF9472 !important;
   border-radius: 0 0 44rpx 44rpx;
-  box-shadow: 0 14rpx 34rpx rgba(241, 122, 79, .22);
+  box-shadow: 0 8rpx 24rpx rgba(241, 122, 79, .14);
 }
 .my-center .my_info .head .head_image {
   border: 6rpx solid rgba(255, 255, 255, .72) !important;
@@ -161,13 +163,13 @@ button::after { border: none; }
   align-items: center;
   padding: 20rpx 26rpx;
   border-radius: 32rpx;
-  background: linear-gradient(135deg, #52372E, #2E211C);
-  color: #FFFFFF;
-  box-shadow: 0 14rpx 34rpx rgba(75, 43, 31, .3);
-  border: 2rpx solid rgba(255, 255, 255, .08);
+  background: #FFFFFF;
+  color: #4A2C21;
+  box-shadow: 0 8rpx 24rpx rgba(109, 72, 48, .07);
+  border: 2rpx solid #F3E4D8;
   box-sizing: border-box;
 }
 .pet-hub-copy { flex: 1; min-width: 0; }
-.pet-hub-title { font-size: 30rpx; font-weight: 800; color: #FFFFFF; }
-.pet-hub-desc { margin-top: 4rpx; font-size: 20rpx; color: rgba(255, 228, 213, .78); }
-.pet-hub-go { margin-left: 16rpx; padding: 12rpx 22rpx; border-radius: 999rpx; background: linear-gradient(135deg, #FFB28E, #FF8767); color: #4A2C21; font-size: 23rpx; font-weight: 700; white-space: nowrap; }
+.pet-hub-title { font-size: 30rpx; font-weight: 800; color: #4A2C21; }
+.pet-hub-desc { margin-top: 4rpx; font-size: 20rpx; color: #9C7C6B; }
+.pet-hub-go { margin-left: 16rpx; padding: 12rpx 22rpx; border-radius: 999rpx; background: #FFF2E7; color: #B95632; font-size: 23rpx; font-weight: 700; white-space: nowrap; }

@@ -84,6 +84,25 @@ body.pet-lightbox-open { overflow: hidden !important; }
 .pet-lightbox-thumb.active { opacity: 1; border-color: #ffb18c; }
 .pet-lightbox-hint { margin-top: 9px; color: rgba(255, 233, 219, .72); font-size: 12px; }
 img[data-pet-gallery] { cursor: zoom-in !important; }
+.pet-ui-toast {
+  position: fixed;
+  left: 50%;
+  top: 28px;
+  z-index: 100000;
+  transform: translate(-50%, -12px);
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(44, 74, 64, .94);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  box-shadow: 0 10px 28px rgba(31, 58, 50, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.pet-ui-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 720px) {
   .pet-lightbox { padding: 12px; }
   .pet-lightbox-image { max-width: 92vw; max-height: 72vh; border-radius: 16px; }
