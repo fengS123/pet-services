@@ -134,8 +134,8 @@
 
   function clearOldPwaCacheOnce() {
     try {
-      if (localStorage.getItem('petUiCacheVersion') === 'pet5') return;
-      localStorage.setItem('petUiCacheVersion', 'pet5');
+      if (localStorage.getItem('petUiCacheVersion') === 'pet6') return;
+      localStorage.setItem('petUiCacheVersion', 'pet6');
     } catch (e) { return; }
     if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {

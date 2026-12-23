@@ -130,7 +130,6 @@ button, input, select, textarea { font-family: inherit; }
   background: rgba(255, 252, 247, .94) !important;
   border-bottom: 1px solid #f5e4d7;
   box-shadow: 0 8px 26px rgba(172, 116, 84, .08);
-  backdrop-filter: blur(10px);
 }
 .navbar .right-menu { color: #6a4d3f !important; font-weight: 600; }
 .navbar .right-menu span:hover { background: #fff0e4 !important; border-radius: 14px; }
