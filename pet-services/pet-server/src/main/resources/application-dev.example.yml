@@ -1,6 +1,9 @@
 # 复制本文件为 application-dev.yml 后填写自己的本地/第三方配置。
 # application-dev.yml 已被 .gitignore 忽略，不要把自己的真实密钥提交到仓库。
 sky:
+  # 本地演示模式：不调用真实微信支付，直接模拟支付成功并写入订单状态；生产环境请改为 false
+  pay:
+    demo-mode: true
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     host: localhost

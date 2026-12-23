@@ -8,6 +8,7 @@ import com.pet.dto.OrdersRejectionDTO;
 import com.pet.dto.OrdersSubmitDTO;
 import com.pet.result.PageResult;
 import com.pet.vo.OrderPaymentVO;
+import com.pet.vo.OrderPaymentStatusVO;
 import com.pet.vo.OrderStatisticsVO;
 import com.pet.vo.OrderSubmitVO;
 import com.pet.vo.OrderVO;
@@ -27,6 +28,7 @@ public interface OrderService {
      * @return
      */
     OrderPaymentVO payment(OrdersPaymentDTO ordersPaymentDTO) throws Exception;
+    OrderPaymentStatusVO paymentStatus(Long id);
 
     /**
      * 支付成功，修改订单状态

@@ -55,6 +55,15 @@ public class OrderController {
         log.info("生成预支付交易单：{}", orderPaymentVO);
         return Result.success(orderPaymentVO);
     }
+
+    /**
+     * 支付完成后，小程序只信任这个接口返回的后端支付状态，不直接信任 wx.requestPayment 的 success 回调。
+     */
+    @GetMapping("/payment/status/{id}")
+    @ApiOperation("查询订单支付状态")
+    public Result<OrderPaymentStatusVO> paymentStatus(@PathVariable("id") Long id) {
+        return Result.success(orderService.paymentStatus(id));
+    }
     /*
     * 客户促单
     * */

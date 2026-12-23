@@ -20,6 +20,7 @@ import com.pet.result.PageResult;
 import com.pet.service.OrderService;
 import com.pet.utils.WeChatPayUtil;
 import com.pet.vo.OrderPaymentVO;
+import com.pet.vo.OrderPaymentStatusVO;
 import com.pet.vo.OrderStatisticsVO;
 import com.pet.vo.OrderSubmitVO;
 import com.pet.vo.OrderVO;
@@ -27,6 +28,7 @@ import com.pet.websocket.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -55,6 +57,8 @@ public class OrderServiceImpl implements OrderService {
     private UserMapper userMapper;
     @Autowired
     private WebSocketServer webSocketServer;
+    @Value("${sky.pay.demo-mode:false}")
+    private boolean payDemoMode;
 
     /**
      * 用户下单
@@ -136,6 +140,21 @@ public class OrderServiceImpl implements OrderService {
         Long userId = BaseContext.getCurrentId();
         User user = userMapper.getById(userId);
 
+        if (payDemoMode) {
+            Orders ordersDB = orderMapper.getByNumber(ordersPaymentDTO.getOrderNumber());
+            if (ordersDB == null || !Objects.equals(userId, ordersDB.getUserId())) {
+                throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+            }
+            if (Orders.PAID.equals(ordersDB.getPayStatus())) {
+                throw new OrderBusinessException("该订单已支付");
+            }
+            if (!Orders.PENDING_PAYMENT.equals(ordersDB.getStatus())) {
+                throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+            }
+            paySuccess(ordersPaymentDTO.getOrderNumber());
+            return OrderPaymentVO.builder().demo(true).build();
+        }
+
         //调用微信支付接口，生成预支付交易单
         JSONObject jsonObject = weChatPayUtil.pay(
                 ordersPaymentDTO.getOrderNumber(), //商户订单号
@@ -152,6 +171,23 @@ public class OrderServiceImpl implements OrderService {
         vo.setPackageStr(jsonObject.getString("package"));
 
         return vo;
+    }
+
+    @Override
+    public OrderPaymentStatusVO paymentStatus(Long id) {
+        Long userId = BaseContext.getCurrentId();
+        Orders orders = orderMapper.getById(id);
+        if (orders == null || !Objects.equals(userId, orders.getUserId())) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        return OrderPaymentStatusVO.builder()
+                .orderId(orders.getId())
+                .orderNumber(orders.getNumber())
+                .status(orders.getStatus())
+                .payStatus(orders.getPayStatus())
+                .paid(Orders.PAID.equals(orders.getPayStatus()))
+                .amount(orders.getAmount())
+                .build();
     }
 
     /**
@@ -297,17 +333,22 @@ public class OrderServiceImpl implements OrderService {
             throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
         }
 
+        Orders orders = new Orders();
         if (Orders.PAID.equals(ordersDB.getPayStatus())) {
             // 退款单号使用订单号，保证同一订单重复请求时微信侧幂等。
-            String refund = weChatPayUtil.refund(
-                    ordersDB.getNumber(),
-                    ordersDB.getNumber(),
-                    new BigDecimal("0.01"),
-                    new BigDecimal("0.01"));
-            log.info("申请退款：{}", refund);
+            if (!payDemoMode) {
+                String refund = weChatPayUtil.refund(
+                        ordersDB.getNumber(),
+                        ordersDB.getNumber(),
+                        new BigDecimal("0.01"),
+                        new BigDecimal("0.01"));
+                log.info("申请退款：{}", refund);
+            } else {
+                log.info("本地演示模式：模拟订单{}退款成功", ordersDB.getNumber());
+            }
+            orders.setPayStatus(Orders.REFUND);
         }
 
-        Orders orders = new Orders();
         orders.setId(ordersDB.getId());
         orders.setStatus(Orders.CANCELLED);
         orders.setRejectionReason(ordersRejectionDTO.getRejectionReason());
@@ -331,17 +372,22 @@ public class OrderServiceImpl implements OrderService {
             throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
         }
 
+        Orders orders = new Orders();
         if (Orders.PAID.equals(ordersDB.getPayStatus())) {
             // 退款单号使用订单号，保证同一订单重复请求时微信侧幂等。
-            String refund = weChatPayUtil.refund(
-                    ordersDB.getNumber(),
-                    ordersDB.getNumber(),
-                    new BigDecimal("0.01"),
-                    new BigDecimal("0.01"));
-            log.info("申请退款：{}", refund);
+            if (!payDemoMode) {
+                String refund = weChatPayUtil.refund(
+                        ordersDB.getNumber(),
+                        ordersDB.getNumber(),
+                        new BigDecimal("0.01"),
+                        new BigDecimal("0.01"));
+                log.info("申请退款：{}", refund);
+            } else {
+                log.info("本地演示模式：模拟订单{}退款成功", ordersDB.getNumber());
+            }
+            orders.setPayStatus(Orders.REFUND);
         }
 
-        Orders orders = new Orders();
         orders.setId(ordersCancelDTO.getId());
         orders.setStatus(Orders.CANCELLED);
         orders.setCancelReason(ordersCancelDTO.getCancelReason());
@@ -456,11 +502,13 @@ public class OrderServiceImpl implements OrderService {
         orders.setId(ordersDB.getId());
         if (Orders.TO_BE_CONFIRMED.equals(ordersDB.getStatus())) {
             // 退款金额与原支付保持一致（现有支付代码按 0.01 元下单）
-            weChatPayUtil.refund(
-                    ordersDB.getNumber(),
-                    ordersDB.getNumber(),
-                    new BigDecimal("0.01"),
-                    new BigDecimal("0.01"));
+            if (!payDemoMode) {
+                weChatPayUtil.refund(
+                        ordersDB.getNumber(),
+                        ordersDB.getNumber(),
+                        new BigDecimal("0.01"),
+                        new BigDecimal("0.01"));
+            }
             orders.setPayStatus(Orders.REFUND);
         }
 

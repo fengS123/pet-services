@@ -75,6 +75,8 @@ mvn -pl pet-server spring-boot:run
 
 默认端口 `8080`。
 
+> 本地演示配置 `sky.pay.demo-mode: true` 时不调用真实微信支付，会直接把订单置为已支付并让小程序轮询支付状态；生产环境请改为 `false` 并配置有效的微信支付证书。
+
 ## 管理端
 
 ```bash

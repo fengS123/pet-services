@@ -231,6 +231,10 @@ var _api = __webpack_require__(/*! @/pages/api/api.js */ 24);function ownKeys(ob
 
         (0, _api.paymentOrder)(params).then(function (res) {
           if (res.code === 1) {
+            if (res.data && res.data.demo) {
+              _this.pollPaymentResult(_this.orderId, 10);
+              return;
+            }
             wx.requestPayment({
               nonceStr: res.data.nonceStr,
               package: res.data.packageStr,
