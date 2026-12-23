@@ -62,7 +62,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
                         "/user/shop/**"
                 );
 
-        // 萌宠之家社区功能使用独立的 Redis 登录态，接口统一放在 /pet 下，不与原有点餐/商城 JWT 冲突
+        // 萌宠之家社区功能使用独立的 Redis 登录态，接口统一放在 /pet 下，不与原有预约/商城 JWT 冲突
         registry.addInterceptor(new RefreshTokenInterceptor(stringRedisTemplate))
                 .addPathPatterns("/pet/**")
                 .order(1);

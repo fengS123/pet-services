@@ -134,8 +134,8 @@
 
   function clearOldPwaCacheOnce() {
     try {
-      if (localStorage.getItem('petUiCacheVersion') === 'pet10') return;
-      localStorage.setItem('petUiCacheVersion', 'pet10');
+      if (localStorage.getItem('petUiCacheVersion') === 'pet11') return;
+      localStorage.setItem('petUiCacheVersion', 'pet11');
     } catch (e) { return; }
     if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -220,6 +220,23 @@
     setTimeout(function () { waitForDashboardReady(Date.now()); }, 60);
   }
 
+  function syncBusinessStatus(statusValue) {
+    const numericStatus = Number(statusValue);
+    if (numericStatus !== 0 && numericStatus !== 1) return;
+    const nav = document.querySelector('.navbar');
+    const vm = nav && nav.__vue__;
+    if (vm) {
+      vm.status = numericStatus;
+      vm.setStatus = numericStatus;
+    }
+    const label = document.querySelector('.navbar .businessBtn');
+    if (label) {
+      const text = numericStatus === 1 ? '营业中' : '打烊中';
+      if (label.textContent.trim() !== text) label.textContent = text;
+      label.classList.toggle('closing', numericStatus !== 1);
+    }
+  }
+
   function boot() {
     initLightbox();
     clearOldPwaCacheOnce();
@@ -283,8 +300,18 @@
     document.addEventListener('click', function (e) {
       const btn = e.target.closest && e.target.closest('.el-dialog__footer .el-button--primary');
       if (!btn) return;
-      const dialog = btn.closest('.el-dialog__wrapper') || btn.closest('.el-dialog');
+      const wrapper = btn.closest('.el-dialog__wrapper');
+      const dialog = wrapper || btn.closest('.el-dialog');
       if (!dialog || dialog.innerText.indexOf('营业状态设置') < 0) return;
+      const chosen = dialog.querySelector('.el-radio.is-checked');
+      const chosenStatus = chosen ? (chosen.innerText.indexOf('打烊中') >= 0 ? 0 : 1) : null;
+      if (chosenStatus !== null) {
+        // 保存成功后立刻同步顶部文字/样式，不依赖 GET 回读或用户手动刷新。
+        setTimeout(function () {
+          if (!wrapper || getComputedStyle(wrapper).display === 'none') syncBusinessStatus(chosenStatus);
+        }, 500);
+        setTimeout(function () { syncBusinessStatus(chosenStatus); }, 1000);
+      }
       setTimeout(function () {
         const statusEl = document.querySelector('.navbar .businessBtn');
         const nextStatus = statusEl ? statusEl.innerText.trim() : '';

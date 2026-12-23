@@ -67,7 +67,7 @@ INSERT INTO dish_flavor (dish_id, name, value) VALUES (48, '规格', '["50g","10
 INSERT INTO dish_flavor (dish_id, name, value) VALUES (68, '颜色', '["樱花粉","天空蓝"]');
 INSERT INTO dish_flavor (dish_id, name, value) VALUES (69, '款式', '["基础款","升级款"]');
 
--- 6. 清理原先的餐饮测试订单、明细和购物车，避免历史订单仍显示菜品
+-- 6. 清理原先的服务测试订单、明细和购物车，避免历史订单仍显示服务
 DELETE FROM order_detail;
 DELETE FROM orders;
 DELETE FROM shopping_cart;
