@@ -1,0 +1,29 @@
+package com.pet.config;
+
+import com.pet.properties.AliOssProperties;
+import com.pet.utils.AliOssUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+/*
+ * 配置类 用于配置OSS相关参数 用于创建AliOSSUtil对象
+ * @author itcast
+ * @version 1.0
+ * */
+//Configuration 标注 用于标识这是一个配置类
+@Configuration
+@Slf4j
+public class OssConfiguration {
+
+    @Bean
+    @ConditionalOnMissingBean
+    public AliOssUtil aliOssUtil(AliOssProperties aliOssProperties) {
+        log.info("创建OSSUtil对象");
+        return new AliOssUtil(aliOssProperties.getEndpoint(),
+                                aliOssProperties.getAccessKeyId(),
+                                aliOssProperties.getAccessKeySecret(),
+                                aliOssProperties.getBucketName());
+    }
+}

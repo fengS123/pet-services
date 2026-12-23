@@ -1,20 +1,22 @@
 # 萌宠之家 · 宠物服务平台
 
-基于原 `sky-take-out` 架构改造的宠物服务项目：宠物理发、上门洗澡、宠物美容、宠物寄养、狗粮零食、宠物用品，以及短信登录、优惠券秒杀、达人探店、关注 Feed 流、附近门店 GEO、签到和 UV 统计。
+面向宠物门店的宠物服务平台：宠物理发、上门洗澡、宠物美容、宠物寄养、狗粮零食、宠物用品，以及短信登录、优惠券秒杀、达人探店、关注 Feed 流、附近门店 GEO、签到和 UV 统计。
 
 ## 项目结构
 
 ```text
 cat/
-├── sky-take-out/                 Spring Boot 后端（Maven 多模块）
-│   ├── sky-common/               通用工具、常量、异常、属性
-│   ├── sky-pojo/                 DTO / VO / Entity
-│   └── sky-server/               管理端与用户端接口
+├── pet-services/                 Spring Boot 后端（Maven 多模块）
+│   ├── pet-common/               通用工具、常量、异常、属性
+│   ├── pet-pojo/                 DTO / VO / Entity
+│   └── pet-server/               管理端与用户端接口
 ├── mp-weixin/mp-weixin/          微信小程序（原生编译产物 + 新增宠物社区页面）
 └── vue/nginx-1.20.2/
     ├── conf/nginx.conf           管理端/API/WebSocket/宠物社区代理
     └── html/sky/                 管理端 SPA、宠物主题样式、社区运营中心
 ```
+
+后端目录、Maven 模块与 Java 包统一使用宠物服务命名：`pet-services`、`pet-common`、`pet-pojo`、`pet-server`、`com.pet`。核心领域类为 `PetServiceItem`（服务项目）、`PetCarePackage`（服务套餐）、`PetCareOption`（服务选项）和 `PetCategory`（服务分类）。为兼容现有管理端和小程序，HTTP 接口路径与数据库表名保持不变。
 
 ## 功能清单
 
@@ -51,7 +53,7 @@ cat/
 
 数据库名：`sky_take_out`（MySQL 8）
 
-初始化脚本位于 `sky-take-out/sky-server/src/main/resources/db/`：
+初始化脚本位于 `pet-services/pet-server/src/main/resources/db/`：
 
 | 文件 | 说明 |
 |---|---|
@@ -63,12 +65,12 @@ cat/
 ## 后端启动
 
 1. 确保 MySQL、Redis 可访问；
-2. 将 `sky-take-out/sky-server/src/main/resources/application-dev.example.yml` 复制为 `application-dev.yml`，填写本机 MySQL、Redis 和需要的第三方密钥；
-3. 在 `sky-take-out` 目录执行：
+2. 将 `pet-services/pet-server/src/main/resources/application-dev.example.yml` 复制为 `application-dev.yml`，填写本机 MySQL、Redis 和需要的第三方密钥；
+3. 在 `pet-services` 目录执行：
 
 ```bash
 mvn clean compile
-mvn -pl sky-server spring-boot:run
+mvn -pl pet-server spring-boot:run
 ```
 
 默认端口 `8080`。

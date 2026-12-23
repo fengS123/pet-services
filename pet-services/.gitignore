@@ -1,0 +1,10 @@
+**/target/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+pet-server/uploads/*
+!pet-server/uploads/avatar/
+pet-server/uploads/avatar/*
+!pet-server/uploads/avatar/pet/

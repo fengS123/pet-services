@@ -1,0 +1,132 @@
+package com.pet.controller.admin;
+
+import com.pet.constant.JwtClaimsConstant;
+import com.pet.dto.EmployeeDTO;
+import com.pet.dto.EmployeeLoginDTO;
+import com.pet.dto.EmployeePageQueryDTO;
+import com.pet.entity.Employee;
+import com.pet.properties.JwtProperties;
+import com.pet.result.PageResult;
+import com.pet.result.Result;
+import com.pet.service.EmployeeService;
+import com.pet.utils.JwtUtil;
+import com.pet.vo.EmployeeLoginVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * 员工管理
+ */
+@RestController
+@RequestMapping("/admin/employee")
+@Slf4j
+@Api(tags = "员工管理接口")
+public class EmployeeController {
+
+    @Autowired
+    private EmployeeService employeeService;
+    @Autowired
+    private JwtProperties jwtProperties;
+
+    /**
+     * 登录
+     *
+     * @param employeeLoginDTO
+     * @return
+     */
+    @PostMapping("/login")
+    @ApiOperation(value = "员工登录")
+    public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
+        log.info("员工登录：{}", employeeLoginDTO);
+
+        Employee employee = employeeService.login(employeeLoginDTO);
+
+        //登录成功后，生成jwt令牌
+        Map<String, Object> claims = new HashMap<>();
+        //将员工id存入jwt中
+        claims.put(JwtClaimsConstant.EMP_ID, employee.getId());
+        //将员工名称存入jwt中
+        String token = JwtUtil.createJWT(
+                jwtProperties.getAdminSecretKey(),
+                jwtProperties.getAdminTtl(),
+                claims);
+        //将员工信息封装到vo中
+        EmployeeLoginVO employeeLoginVO = EmployeeLoginVO.builder()
+                .id(employee.getId())
+                .userName(employee.getUsername())
+                .name(employee.getName())
+                .token(token)
+                .build();
+        //返回登录成功信息
+        return Result.success(employeeLoginVO);
+    }
+
+    /**
+     * 退出
+     *
+     * @return
+     */
+    @PostMapping("/logout")
+    @ApiOperation(value = "员工退出")
+    public Result<String> logout() {
+        return Result.success();
+    }
+
+    /**
+     * 新增员工
+     */
+    @PostMapping()
+    @ApiOperation(value = "新增员工")
+    public Result<String> save(@RequestBody EmployeeDTO employeeDTO) {
+        employeeService.save(employeeDTO);
+        return Result.success();
+    }
+
+    /**
+     * 分页查询 员工列表
+     */
+    @GetMapping("/page")
+    @ApiOperation(value = "分页查询员工列表")
+    public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO) {
+        PageResult pageResult = employeeService.page(employeePageQueryDTO);
+        return Result.success(pageResult);
+    }
+
+    /*
+     * 启用/禁用员工账号
+     * */
+    @PostMapping("/status/{status}")
+    @ApiOperation(value = "启用/禁用员工账号")
+    public Result updateStatus(@PathVariable Integer status, @RequestParam Long id) {
+        employeeService.updateStatus(status, id);
+        return Result.success();
+    }
+
+    /*
+    * 根据id查询员工信息
+    * */
+    @GetMapping("/{id}")
+    @ApiOperation(value = "根据id查询员工信息")
+    public Result<Employee> getById(@PathVariable Long id) {
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    /*
+     * 更新员工信息
+     * @param employee
+     * */
+    @PutMapping
+    @ApiOperation(value = "更新员工信息")
+    public Result update(@RequestBody EmployeeDTO employee) {
+        employeeService.update(employee);
+        return Result.success();
+    }
+
+}
