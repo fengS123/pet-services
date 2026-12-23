@@ -134,8 +134,8 @@
 
   function clearOldPwaCacheOnce() {
     try {
-      if (localStorage.getItem('petUiCacheVersion') === 'pet6') return;
-      localStorage.setItem('petUiCacheVersion', 'pet6');
+      if (localStorage.getItem('petUiCacheVersion') === 'pet10') return;
+      localStorage.setItem('petUiCacheVersion', 'pet10');
     } catch (e) { return; }
     if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -161,6 +161,63 @@
     } catch (e) {
       // 页面切换过程中实例可能已被销毁，忽略即可
     }
+  }
+
+  function isDashboardDataReady() {
+    const host = document.querySelector('.dashboard-container');
+    const vm = host && host.__vue__;
+    if (!vm) return false;
+    const overview = vm.overviewData;
+    const orders = vm.orderviewData;
+    const items = vm.dishesData;
+    const packages = vm.setMealData;
+    return !!(overview && typeof overview.turnover !== 'undefined' &&
+      orders && typeof orders.allOrders !== 'undefined' &&
+      items && typeof items.sold !== 'undefined' &&
+      packages && typeof packages.sold !== 'undefined');
+  }
+
+  let workspaceLoading = null;
+  let workspaceLoadingTimer = null;
+  function showWorkspaceLoading() {
+    if (workspaceLoading) return;
+    workspaceLoading = document.createElement('div');
+    workspaceLoading.id = 'pet-workspace-loading';
+    workspaceLoading.className = 'pet-workspace-loading';
+    workspaceLoading.innerHTML = '<div class="pet-workspace-loading-card"><div class="pet-workspace-loading-paw">🐾</div><div class="pet-workspace-loading-title">正在载入工作台数据</div><div class="pet-workspace-loading-sub">马上就好，请稍候…</div></div>';
+    document.body.appendChild(workspaceLoading);
+    clearTimeout(workspaceLoadingTimer);
+    workspaceLoadingTimer = setTimeout(hideWorkspaceLoading, 8000);
+  }
+
+  function hideWorkspaceLoading() {
+    clearTimeout(workspaceLoadingTimer);
+    if (workspaceLoading && workspaceLoading.parentNode) workspaceLoading.parentNode.removeChild(workspaceLoading);
+    workspaceLoading = null;
+  }
+
+  function waitForDashboardReady(startedAt) {
+    if (location.hash.indexOf('#/dashboard') !== 0) {
+      hideWorkspaceLoading();
+      return;
+    }
+    if (isDashboardDataReady()) {
+      hideWorkspaceLoading();
+      return;
+    }
+    if (Date.now() - startedAt > 8000) {
+      hideWorkspaceLoading();
+      return;
+    }
+    setTimeout(function () { waitForDashboardReady(startedAt); }, 120);
+  }
+
+  function enterDashboardView() {
+    showWorkspaceLoading();
+    setTimeout(function () { refreshDashboard(true); }, 30);
+    setTimeout(function () { refreshDashboard(true); }, 750);
+    // beforeEach 执行时地址栏 hash 仍可能是上一页（#/login），等路由提交后再开始判断数据是否就绪
+    setTimeout(function () { waitForDashboardReady(Date.now()); }, 60);
   }
 
   function boot() {
@@ -192,6 +249,37 @@
       setTimeout(function () { refreshDashboard(true); }, 100);
       setTimeout(function () { refreshDashboard(true); }, 1000);
     });
+    // 用 Vue Router 的 beforeEach 在进入工作台前就显示加载遮罩并补拉数据，
+    // 同时保留 hash 轮询兜底，避免个别路由模式和浏览器版本没有挂上路由钩子。
+    let routerHookInstalled = false;
+    function installDashboardRouteHook() {
+      if (routerHookInstalled) return;
+      const appEl = document.querySelector('#app');
+      const rootVm = appEl && appEl.__vue__;
+      const router = rootVm && rootVm.$router;
+      if (!router || typeof router.beforeEach !== 'function') return;
+      router.beforeEach(function (to, from, next) {
+        if (to && to.path === '/dashboard') enterDashboardView();
+        else hideWorkspaceLoading();
+        next();
+      });
+      routerHookInstalled = true;
+    }
+    installDashboardRouteHook();
+    const hookTimer = setInterval(installDashboardRouteHook, 300);
+    setTimeout(function () { clearInterval(hookTimer); }, 15000);
+    if (routerHookInstalled && location.hash.indexOf('#/dashboard') === 0) enterDashboardView();
+    let lastRouteHash = location.hash || '#/';
+    setInterval(function () {
+      if (!routerHookInstalled) installDashboardRouteHook();
+      const hash = location.hash || '#/';
+      if (hash === lastRouteHash) return;
+      lastRouteHash = hash;
+      if (!routerHookInstalled) {
+        if (hash.indexOf('#/dashboard') === 0) enterDashboardView();
+        else hideWorkspaceLoading();
+      }
+    }, 250);
     document.addEventListener('click', function (e) {
       const btn = e.target.closest && e.target.closest('.el-dialog__footer .el-button--primary');
       if (!btn) return;
