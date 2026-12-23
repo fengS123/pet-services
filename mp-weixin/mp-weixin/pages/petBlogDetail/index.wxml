@@ -1,0 +1,55 @@
+<view class="detail-page">
+  <view class="detail-top">
+    <view class="detail-back" bindtap="goCommunity">← 返回萌宠社区</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="detail-state">正在翻开这篇萌宠日记...</view>
+  <view wx:elif="{{errorText}}" class="detail-state detail-error">{{errorText}}</view>
+  <block wx:else>
+    <view wx:if="{{blog}}" class="detail-article">
+      <view class="detail-cover-wrap">
+        <image class="detail-cover" src="{{images[0]}}" mode="aspectFill" bindtap="previewImage" data-src="{{images[0]}}"></image>
+        <view class="detail-cover-badge">🐾 萌宠探店</view>
+        <view class="detail-cover-tip">点击照片可查看大图</view>
+      </view>
+
+      <view class="detail-main">
+        <view class="detail-title">{{blog.title}}</view>
+        <view class="detail-author-row">
+          <image wx:if="{{blog.icon}}" class="detail-avatar" src="{{blog.icon}}" mode="aspectFill"></image>
+          <view wx:else class="detail-avatar detail-avatar-default">🐾</view>
+          <view class="detail-author-info">
+            <view class="detail-author-name">{{blog.name}}</view>
+            <view class="detail-time">{{blog.timeText}}</view>
+          </view>
+          <button class="detail-follow-btn {{followed ? 'detail-followed' : ''}}" loading="{{following}}" bindtap="toggleFollow">{{followed ? '已关注' : '+ 关注'}}</button>
+        </view>
+
+        <view class="detail-content">{{blog.content}}</view>
+
+        <view wx:if="{{galleryImages.length}}" class="detail-gallery">
+          <view wx:for="{{galleryImages}}" wx:key="*this" class="detail-gallery-item">
+            <image class="detail-gallery-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}"></image>
+          </view>
+        </view>
+
+        <view class="detail-like-row">
+          <view class="detail-like-title">♥ 已有 {{blog.liked || 0}} 位铲屎官点赞</view>
+          <view wx:if="{{likes.length}}" class="detail-liker-list">
+            <view wx:for="{{likes}}" wx:key="id" class="detail-liker">
+              <image wx:if="{{item.icon}}" class="detail-liker-avatar" src="{{item.icon}}" mode="aspectFill"></image>
+              <view wx:else class="detail-liker-avatar detail-avatar-default">🐾</view>
+              <text>{{item.nickName}}</text>
+            </view>
+          </view>
+          <view wx:elif="{{!hasToken}}" class="detail-login-hint">登录后即可点赞、关注达人和查看点赞榜单</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-bottom-bar">
+      <button class="detail-like-btn {{blog && blog.isLike ? 'detail-liked' : ''}}" loading="{{liking}}" bindtap="toggleLike">{{blog && blog.isLike ? '已点赞 ♥' : '♡ 点赞'}}</button>
+      <button class="detail-follow-btn detail-follow-large {{followed ? 'detail-followed' : ''}}" loading="{{following}}" bindtap="toggleFollow">{{followed ? '已关注' : '+ 关注作者'}}</button>
+    </view>
+  </block>
+</view>

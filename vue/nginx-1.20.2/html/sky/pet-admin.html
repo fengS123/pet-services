@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>萌宠之家 · 社区运营中心</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root { --coral: #ff8a65; --deep: #e95f3c; --ink: #4a2c21; --cream: #fff8f0; --mint: #38b29a; --line: #ffe8d8; --muted: #a67c69; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(180deg, #ffe3d0 0, #fff8f0 460px); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    .hero { max-width: 1240px; margin: 0 auto; padding: 30px 28px 22px; display: flex; align-items: center; gap: 18px; }
+    .hero img { width: 118px; height: auto; border-radius: 18px; box-shadow: 0 10px 26px rgba(207, 100, 61, .18); }
+    .hero h1 { margin: 0; font-size: 32px; letter-spacing: 2px; }
+    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .hero-nav { margin-left: auto; display: flex; gap: 10px; }
+    .hero-nav a { padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, .82); border: 1px solid #ffd7c2; color: #b15c39; font-weight: 600; font-size: 14px; }
+    .hero-nav a:hover { background: #fff; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px 70px; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .stat { background: rgba(255, 255, 255, .9); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; box-shadow: 0 10px 26px rgba(168, 115, 84, .09); }
+    .stat .ico { font-size: 24px; }
+    .stat .num { margin-top: 6px; font-size: 30px; font-weight: 800; color: var(--deep); }
+    .stat .label { margin-top: 2px; color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; margin-top: 24px; }
+    .panel { background: rgba(255, 255, 255, .93); border: 1px solid var(--line); border-radius: 26px; padding: 24px; box-shadow: 0 14px 36px rgba(168, 115, 84, .1); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+    .panel-title { margin: 0; font-size: 21px; font-weight: 800; }
+    .panel-sub { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .btn { border: 0; cursor: pointer; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #ffe7d6; color: #bd5a36; transition: .2s; }
+    .btn:hover { filter: brightness(.98); transform: translateY(-1px); }
+    .btn.main { background: linear-gradient(135deg, #ff9a76, #f26743); color: #fff; box-shadow: 0 8px 18px rgba(242, 103, 67, .24); }
+    .btn.mint { background: #e4f8f1; color: #248c78; }
+    .btn.small { padding: 6px 12px; font-size: 12px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .shop-card { padding: 16px; border-radius: 20px; border: 1px solid #ffeadb; background: #fffcf8; }
+    .shop-top { display: flex; gap: 12px; align-items: flex-start; }
+    .shop-thumb { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; flex-shrink: 0; background: #ffeadc; }
+    .shop-name { font-size: 15px; font-weight: 800; line-height: 22px; }
+    .tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: #fff0e4; color: #c25e39; font-size: 12px; font-weight: 600; }
+    .shop-address { margin-top: 10px; color: #9d7765; font-size: 12px; line-height: 20px; }
+    .shop-meta { margin-top: 8px; color: #a98775; font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .shop-meta b { color: #e55d3b; }
+    .shop-foot { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .voucher-list { display: grid; gap: 12px; }
+    .voucher { display: flex; align-items: center; gap: 14px; border: 1px solid #ffdfcb; border-radius: 20px; padding: 16px; background: linear-gradient(135deg, #fff6ed, #fff); }
+    .voucher.seckill { border-color: #ffd0b3; background: linear-gradient(135deg, #fff0e2, #fff); }
+    .voucher-price { width: 86px; height: 86px; flex-shrink: 0; border-radius: 18px; display: flex; align-items: baseline; justify-content: center; line-height: 86px; color: #fff; font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #58c7ad, #2ea58e); }
+    .voucher.seckill .voucher-price { background: linear-gradient(135deg, #ffae84, #ff7c57); }
+    .voucher-price span { font-size: 14px; margin-right: 2px; }
+    .voucher-info { flex: 1; min-width: 0; }
+    .voucher-title { font-size: 16px; font-weight: 800; }
+    .voucher-sub { margin-top: 4px; color: #a37e6d; font-size: 12px; }
+    .voucher-meta { margin-top: 6px; color: #aa8b7b; font-size: 12px; }
+    .voucher-stock { margin-top: 4px; color: #d9623f; font-size: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: #6a4738; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #ffd9c4; background: #fffaf5; color: var(--ink); border-radius: 13px; padding: 11px 13px; outline: none; font-size: 14px; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #ff8a65; box-shadow: 0 0 0 3px rgba(255, 138, 101, .13); }
+    .hint { color: #b39280; font-size: 12px; line-height: 19px; margin: 6px 0 0; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .blog-card { border: 1px solid #ffeadb; border-radius: 20px; overflow: hidden; background: #fff; }
+    .blog-img { width: 100%; height: 145px; object-fit: cover; background: #ffeadc; display: block; }
+    .blog-body { padding: 14px 16px 16px; }
+    .blog-title { font-size: 14px; font-weight: 800; line-height: 21px; min-height: 42px; }
+    .blog-meta { margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; color: #a37d6c; font-size: 12px; }
+    .blog-meta b { color: #e65d39; }
+    .toast { position: fixed; left: 50%; bottom: 38px; transform: translateX(-50%) translateY(20px); background: #3f2a22; color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 9999; box-shadow: 0 10px 26px rgba(0,0,0,.2); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .loading { color: var(--muted); font-size: 13px; padding: 12px 0; }
+    @media (max-width: 1050px) { .stats { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .shop-grid, .blog-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } .hero { align-items: flex-start; flex-wrap: wrap; } .hero-nav { margin-left: 0; } .form-grid { grid-template-columns: 1fr; } }
+
+    /* v2：更柔和的森林奶油宠物风格 */
+    html { min-height: 100%; }
+    body {
+      background-color: #fff8f0;
+      background-image: url("img/paw-pattern-coral.svg"), radial-gradient(circle at 8% 8%, rgba(255, 210, 184, .62) 0, transparent 31%), radial-gradient(circle at 94% 17%, rgba(193, 236, 222, .52) 0, transparent 30%), linear-gradient(180deg, #fff8ef 0%, #fffaf5 54%, #fff8f0 100%);
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+      background-size: 300px 300px, auto, auto, auto;
+      background-position: right -40px top 120px, top left, top right, center top;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .hero { margin-top: 24px; padding: 24px 30px; border-radius: 34px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 18px 46px rgba(172, 117, 84, .1); backdrop-filter: blur(14px); }
+    .hero img { width: 112px; border-radius: 22px; box-shadow: 0 12px 28px rgba(207, 100, 61, .22); }
+    .hero h1 { font-size: 33px; letter-spacing: 3px; color: #42332b; }
+    .hero h1::before { content: "🐾"; margin-right: 8px; font-size: 25px; }
+    .hero p { color: #8e6a57; line-height: 25px; }
+    .hero-nav a { background: rgba(255, 255, 255, .92); box-shadow: 0 6px 16px rgba(178, 117, 82, .09); border-color: #ffe1ce; transition: all .2s ease; }
+    .hero-nav a:hover { color: #d75b38; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(178, 117, 82, .15); }
+    .stats { gap: 18px; }
+    .stat { position: relative; overflow: hidden; border-radius: 26px; border-color: #f8e7da; padding: 22px 22px 20px; background: linear-gradient(145deg, #ffffff, #fff8f0); box-shadow: 0 12px 30px rgba(171, 117, 80, .1); }
+    .stat::after { content: "🐾"; position: absolute; right: 14px; bottom: 4px; font-size: 40px; opacity: .08; }
+    .stat .ico { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #fff0e4; font-size: 23px; }
+    .stat:nth-child(2) .ico { background: #e8f8f2; }
+    .stat:nth-child(3) .ico { background: #fff1ee; }
+    .stat:nth-child(4) .ico { background: #eef6ff; }
+    .stat:nth-child(5) .ico { background: #f5f0ff; }
+    .stat .num { font-size: 33px; letter-spacing: .5px; color: #e65b3a; }
+    .panel { border-radius: 30px; border-color: #f7e5d8; box-shadow: 0 16px 42px rgba(171, 117, 80, .1); padding: 26px; }
+    .panel-title { font-size: 22px; letter-spacing: .4px; }
+    .panel-sub { color: #a17c69; }
+    .btn { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(193, 117, 81, .16); }
+    .btn.main { background: linear-gradient(135deg, #ff9a76, #ee603d); box-shadow: 0 9px 20px rgba(238, 96, 61, .25); }
+    .btn.mint { background: #e5f8f1; color: #248d78; }
+    .shop-card { border-radius: 24px; border-color: #fae8da; background: linear-gradient(145deg, #fffdfa, #fff7ef); transition: transform .2s ease, box-shadow .2s ease; }
+    .shop-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(172, 117, 84, .13); }
+    .shop-thumb { width: 86px; height: 86px; border-radius: 21px; border: 2px solid #fff; box-shadow: 0 5px 15px rgba(171, 117, 80, .14); }
+    .shop-name { color: #49352c; }
+    .voucher { border-radius: 24px; border-color: #f9e3d3; box-shadow: 0 8px 20px rgba(171, 117, 80, .06); }
+    .voucher.seckill { border-color: #ffcab0; }
+    .blog-card { border-radius: 24px; border-color: #fae8da; background: #fffdfa; transition: transform .2s ease, box-shadow .2s ease; }
+    .blog-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(172, 117, 84, .13); }
+    .blog-img { height: 166px; }
+    .field input, .field select, .field textarea { background: #fffaf5; border-color: #f0d7c7; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #ff9270; box-shadow: 0 0 0 4px rgba(255, 134, 96, .13); }
+    .shop-thumb[data-pet-gallery]:hover, .blog-img[data-pet-gallery]:hover { filter: brightness(.96); }
+  </style>
+<link rel="stylesheet" href="css/pet-ui-enhance.css"><script defer src="js/pet-ui-enhance.js"></script></head>
+<body>
+  <div class="hero">
+    <img src="img/logo.38b01728.png" alt="萌宠之家">
+    <div>
+      <h1>萌宠社区运营中心</h1>
+      <p>附近门店 GEO · 优惠券秒杀 · 达人探店 · UV 统计 —— 用爱守护每一位毛孩子</p>
+    </div>
+    <div class="hero-nav">
+      <a href="index.html">← 返回管理端</a>
+      <a href="#" id="refreshAll">↻ 刷新数据</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="ico">🏪</div><div class="num" id="statShops">-</div><div class="label">萌宠门店</div></div>
+      <div class="stat"><div class="ico">🎟</div><div class="num" id="statVouchers">-</div><div class="label">优惠券总数</div></div>
+      <div class="stat"><div class="ico">⚡</div><div class="num" id="statSeckill">-</div><div class="label">秒杀券数量</div></div>
+      <div class="stat"><div class="ico">📝</div><div class="num" id="statBlogs">-</div><div class="label">探店笔记</div></div>
+      <div class="stat"><div class="ico">👀</div><div class="num" id="statUv">-</div><div class="label">今日 UV 访客</div></div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📍 宠物门店</h2>
+            <p class="panel-sub">来自附近店铺 GEO 的宠物服务门店，可修改名称并同步距离索引。</p>
+          </div>
+          <button class="btn main" id="syncGeoBtn">同步 GEO</button>
+        </div>
+        <div id="shopGrid" class="shop-grid"><div class="loading">正在加载门店...</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🎟 添加优惠券</h2>
+            <p class="panel-sub">支持普通券与限量秒杀券，新增秒杀券后库存会同步写入 Redis。</p>
+          </div>
+        </div>
+        <form id="voucherForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="vType">优惠券类型</label>
+              <select id="vType" name="type"><option value="seckill">秒杀券（库存有限）</option><option value="normal">普通代金券</option></select>
+            </div>
+            <div class="field">
+              <label for="vShop">所属门店</label>
+              <select id="vShop" name="shopId" required></select>
+            </div>
+            <div class="field full">
+              <label for="vTitle">优惠券标题</label>
+              <input id="vTitle" name="title" maxlength="40" placeholder="例如：新客专享30元洗护券" required>
+            </div>
+            <div class="field full">
+              <label for="vSub">副标题</label>
+              <input id="vSub" name="subTitle" maxlength="60" placeholder="例如：萌宠之家新客福利">
+            </div>
+            <div class="field full">
+              <label for="vRules">使用规则</label>
+              <textarea id="vRules" name="rules" maxlength="240" placeholder="仅限宠物理发/美容项目使用；每个用户限购1张">仅限宠物洗护/服务项目使用；不与其他优惠同享；每人限购1张</textarea>
+            </div>
+            <div class="field">
+              <label for="vPay">支付金额（元）</label>
+              <input id="vPay" type="number" min="0.01" step="0.01" value="9.90" required>
+            </div>
+            <div class="field">
+              <label for="vActual">可抵金额（元）</label>
+              <input id="vActual" type="number" min="0.01" step="0.01" value="30.00" required>
+            </div>
+            <div class="field seckill-field">
+              <label for="vStock">秒杀库存</label>
+              <input id="vStock" type="number" min="1" step="1" value="50">
+            </div>
+            <div class="field seckill-field">
+              <label for="vBegin">开始时间</label>
+              <input id="vBegin" type="datetime-local">
+            </div>
+            <div class="field seckill-field">
+              <label for="vEnd">结束时间</label>
+              <input id="vEnd" type="datetime-local">
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="submit" class="btn main" id="addVoucherBtn" style="height:44px;">+ 发布优惠券</button>
+            </div>
+          </div>
+          <p class="hint">提示：秒杀开始/结束时间按本机时区填写；提交前请确认库存与时间。普通券不走秒杀库存。</p>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🎟 门店优惠券</h2>
+            <p class="panel-sub">所有宠物门店的优惠券列表，秒杀券优先展示。</p>
+          </div>
+          <button class="btn mint" id="reloadVouchers">刷新优惠券</button>
+        </div>
+        <div id="voucherList" class="voucher-list"><div class="loading">正在加载优惠券...</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">👀 UV 访问统计</h2>
+            <p class="panel-sub">Redis HyperLogLog 去重统计，今日访客数实时估算。</p>
+          </div>
+          <button class="btn mint" id="refreshUv">刷新 UV</button>
+        </div>
+        <div style="padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,#e9faf4,#fff);border:1px solid #c9efe4;display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;color:#2b8d79;font-weight:700;">今日独立访客 UV</div><div style="margin-top:6px;font-size:13px;color:#7fa99d;">PFADD 自动去重 · PFCOUNT 获取基数</div></div>
+          <div style="font-size:44px;font-weight:800;color:#238d77;" id="uvBig">-</div>
+        </div>
+        <p class="hint">前端只有记录接口才可以写入访问；这里展示的是当前 Redis 中保存的今日 UV。</p>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:24px;">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🐾 人气探店笔记</h2>
+          <p class="panel-sub">按点赞数排序的宠物探店内容，数据来自 Redis 点赞排行榜。</p>
+        </div>
+        <button class="btn mint" id="reloadBlogs">刷新探店</button>
+      </div>
+      <div id="blogGrid" class="blog-grid"><div class="loading">正在加载探店笔记...</div></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API = '/pet';
+    const state = { types: [], shops: [], vouchers: [], blogs: [] };
+    const $ = id => document.getElementById(id);
+    let toastTimer = null;
+
+    function toast(message, duration) {
+      const el = $('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration || 2600);
+    }
+
+    async function api(path, options) {
+      const res = await fetch(API + path, options || {});
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok || !data || data.success !== true) {
+        throw new Error((data && (data.errorMsg || data.msg)) || ('请求失败（' + res.status + '）'));
+      }
+      return data.data;
+    }
+
+    function esc(value) {
+      return String(value === null || value === undefined ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toInputTime(date) {
+      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    }
+    function toBackendTime(value) { return value ? value.replace('T', ' ') : ''; }
+    function query(params) { return Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&'); }
+
+    function renderStats() {
+      $('statShops').textContent = state.shops.length;
+      $('statVouchers').textContent = state.vouchers.length;
+      $('statSeckill').textContent = state.vouchers.filter(v => v.type === 1).length;
+      $('statBlogs').textContent = state.blogs.length;
+    }
+
+    function typeName(id) {
+      const t = state.types.find(x => String(x.id) === String(id));
+      return t ? t.name : '萌宠门店';
+    }
+
+    function renderShops() {
+      const box = $('shopGrid');
+      if (!state.shops.length) { box.innerHTML = '<div class="loading">暂无门店数据</div>'; return; }
+      box.innerHTML = state.shops.map(s => {
+        const shopImages = (s.images || '').split(',').filter(Boolean);
+        const firstImg = shopImages[0] || '';
+        const score = s.score ? (s.score / 10).toFixed(1) : '5.0';
+        return '<div class="shop-card">' +
+          '<div class="shop-top">' +
+            '<img class="shop-thumb" src="' + esc(firstImg) + '" data-pet-gallery="' + esc(shopImages.join(',')) + '" data-pet-current="' + esc(firstImg) + '" title="点击查看全部 ' + shopImages.length + ' 张照片" alt="' + esc(s.name) + '">' +
+            '<div style="flex:1;min-width:0;"><div class="shop-name">' + esc(s.name) + '</div>' +
+            '<span class="tag">' + esc(typeName(s.typeId)) + '</span>' +
+            '<div class="shop-meta"><span>★ <b>' + esc(score) + '</b></span><span>￥' + esc(s.avgPrice) + '/人</span><span>销量 ' + esc(s.sold) + '</span></div></div>' +
+          '</div>' +
+          '<div class="shop-address">📍 ' + esc(s.area || '') + ' · ' + esc(s.address || '') + '</div>' +
+          '<div class="shop-meta"><span>经度 ' + esc(s.x) + '</span><span>纬度 ' + esc(s.y) + '</span><span>🕘 ' + esc(s.openHours || '-') + '</span></div>' +
+          '<div class="shop-foot"><span class="hint">门店 ID #' + esc(s.id) + '</span><button class="btn small" data-action="rename" data-id="' + esc(s.id) + '">✏️ 修改名称</button></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function voucherShopMap() {
+      const map = {};
+      state.shops.forEach(s => { map[s.id] = s.name; });
+      return map;
+    }
+
+    function renderVouchers() {
+      const box = $('voucherList');
+      if (!state.vouchers.length) { box.innerHTML = '<div class="loading">暂无优惠券</div>'; return; }
+      const names = voucherShopMap();
+      box.innerHTML = state.vouchers.map(v => {
+        const pay = (v.payValue / 100).toFixed(2);
+        const actual = (v.actualValue / 100).toFixed(2);
+        const stock = v.type === 1 ? '<div class="voucher-stock">剩余 ' + esc(v.stock) + ' 张 · 截止 ' + esc((v.endTime || '').slice(0, 16)) + '</div>' : '';
+        return '<div class="voucher ' + (v.type === 1 ? 'seckill' : '') + '">' +
+          '<div class="voucher-price"><span>¥</span>' + esc(pay) + '</div>' +
+          '<div class="voucher-info"><div class="voucher-title">' + esc(v.title) + '</div>' +
+          '<div class="voucher-sub">' + esc(v.subTitle || '') + '</div>' +
+          '<div class="voucher-meta">可抵 ¥' + esc(actual) + ' · ' + esc(names[v.shopId] || ('门店 #' + v.shopId)) + '</div>' + stock + '</div>' +
+          '<span class="tag">' + (v.type === 1 ? '⚡ 秒杀券' : '普通券') + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderBlogs() {
+      const box = $('blogGrid');
+      if (!state.blogs.length) { box.innerHTML = '<div class="loading">暂无探店笔记</div>'; return; }
+      box.innerHTML = state.blogs.map(b => {
+        const blogImages = (b.images || '').split(',').filter(Boolean);
+        const cover = blogImages[0] || '';
+        return '<div class="blog-card">' +
+          '<img class="blog-img" src="' + esc(cover) + '" data-pet-gallery="' + esc(blogImages.join(',')) + '" data-pet-current="' + esc(cover) + '" title="点击查看全部 ' + blogImages.length + ' 张照片" alt="' + esc(b.title) + '">' +
+          '<div class="blog-body"><div class="blog-title">' + esc(b.title) + '</div>' +
+          '<div class="blog-meta"><span>🐾 ' + esc(b.name || '萌宠达人') + '</span><span>📷 ' + blogImages.length + ' 张</span><span>♥ <b>' + esc(b.liked || 0) + '</b></span></div></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function fillShopSelect() {
+      const sel = $('vShop');
+      const current = sel.value;
+      sel.innerHTML = state.shops.map(s => '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>').join('');
+      if (current) sel.value = current;
+    }
+
+    async function loadShops() {
+      try {
+        state.types = (await api('/shop-type/list')) || [];
+        const groups = await Promise.all(state.types.map(t =>
+          api('/shop/of/type?' + query({ typeId: t.id, current: 1 })).then(list => list || []).catch(() => [])
+        ));
+        const seen = {};
+        const shops = [];
+        groups.forEach(arr => arr.forEach(s => { if (!seen[s.id]) { seen[s.id] = true; shops.push(s); } }));
+        shops.sort((a, b) => Number(a.id) - Number(b.id));
+        state.shops = shops;
+        renderShops(); renderStats(); fillShopSelect();
+      } catch (e) { $('shopGrid').innerHTML = '<div class="loading">门店加载失败：' + esc(e.message) + '</div>'; toast(e.message); }
+    }
+
+    async function loadVouchers() {
+      if (!state.shops.length) return;
+      try {
+        const groups = await Promise.all(state.shops.map(s =>
+          api('/voucher/list/' + s.id).then(list => list || []).catch(() => [])
+        ));
+        const list = [];
+        groups.forEach(arr => arr.forEach(v => list.push(v)));
+        list.sort((a, b) => (a.type === 1 ? 0 : 1) - (b.type === 1 ? 0 : 1));
+        state.vouchers = list;
+        renderVouchers(); renderStats();
+      } catch (e) { $('voucherList').innerHTML = '<div class="loading">优惠券加载失败：' + esc(e.message) + '</div>'; }
+    }
+
+    async function loadBlogs() {
+      try {
+        state.blogs = (await api('/blog/hot?current=1')) || [];
+        renderBlogs(); renderStats();
+      } catch (e) { $('blogGrid').innerHTML = '<div class="loading">探店加载失败：' + esc(e.message) + '</div>'; }
+    }
+
+    async function loadUv() {
+      try {
+        const data = await api('/stats/uv');
+        $('statUv').textContent = data.uv || 0;
+        $('uvBig').textContent = data.uv || 0;
+      } catch (e) { $('uvBig').textContent = '!'; }
+    }
+
+    async function refreshAll() {
+      await loadShops();
+      await Promise.all([loadVouchers(), loadBlogs(), loadUv()]);
+    }
+
+    function toggleSeckillFields() {
+      const hide = $('vType').value !== 'seckill';
+      document.querySelectorAll('.seckill-field').forEach(el => { el.style.display = hide ? 'none' : 'flex'; });
+    }
+
+    function setVoucherDefaults() {
+      const now = new Date();
+      $('vBegin').value = toInputTime(new Date(now.getTime() - 5 * 60000));
+      $('vEnd').value = toInputTime(new Date(now.getTime() + 7 * 24 * 3600 * 1000));
+      toggleSeckillFields();
+    }
+
+    $('shopGrid').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-action="rename"]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const shop = state.shops.find(s => Number(s.id) === id);
+      if (!shop) return;
+      const name = window.prompt('请输入新的门店名称：', shop.name);
+      if (name === null) return;
+      const trimmed = name.trim();
+      if (!trimmed) { toast('门店名称不能为空'); return; }
+      try {
+        await api('/shop', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, name: trimmed }) });
+        toast('门店名称已更新，缓存已自动刷新');
+        await loadShops();
+      } catch (err) { toast(err.message); }
+    });
+
+    $('syncGeoBtn').addEventListener('click', async function () {
+      try { await api('/shop/geo/import', { method: 'POST' }); toast('门店 GEO 坐标已同步到 Redis'); }
+      catch (err) { toast(err.message); }
+    });
+
+    $('vType').addEventListener('change', toggleSeckillFields);
+
+    $('voucherForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const isSeckill = $('vType').value === 'seckill';
+      const pay = Number($('vPay').value);
+      const actual = Number($('vActual').value);
+      if (!(pay > 0) || !(actual > 0)) { toast('支付金额和抵扣金额必须大于 0'); return; }
+      const payload = {
+        shopId: Number($('vShop').value),
+        title: $('vTitle').value.trim(),
+        subTitle: $('vSub').value.trim(),
+        rules: $('vRules').value.trim(),
+        payValue: Math.round(pay * 100),
+        actualValue: Math.round(actual * 100),
+        type: isSeckill ? 1 : 0,
+        status: 1
+      };
+      if (!payload.title) { toast('请填写优惠券标题'); return; }
+      if (isSeckill) {
+        const stock = Number($('vStock').value);
+        if (!(stock > 0) || Math.floor(stock) !== stock) { toast('秒杀库存必须是正整数'); return; }
+        if (!$('vBegin').value || !$('vEnd').value) { toast('请填写秒杀开始和结束时间'); return; }
+        payload.stock = stock;
+        payload.beginTime = toBackendTime($('vBegin').value);
+        payload.endTime = toBackendTime($('vEnd').value);
+        if (payload.beginTime >= payload.endTime) { toast('结束时间必须晚于开始时间'); return; }
+      }
+      const btn = $('addVoucherBtn');
+      btn.disabled = true; btn.textContent = '发布中...';
+      try {
+        await api(isSeckill ? '/voucher/seckill' : '/voucher', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        toast(isSeckill ? '秒杀券发布成功，Redis 库存已初始化' : '普通优惠券发布成功');
+        $('vTitle').value = ''; $('vSub').value = '';
+        await loadVouchers();
+      } catch (err) { toast(err.message); }
+      btn.disabled = false; btn.textContent = '+ 发布优惠券';
+    });
+
+    $('reloadVouchers').addEventListener('click', loadVouchers);
+    $('reloadBlogs').addEventListener('click', loadBlogs);
+    $('refreshUv').addEventListener('click', loadUv);
+    $('refreshAll').addEventListener('click', function (e) { e.preventDefault(); refreshAll(); });
+
+    setVoucherDefaults();
+    refreshAll().catch(function (err) { toast('加载失败：' + err.message); });
+  </script>
+</body>
+</html>

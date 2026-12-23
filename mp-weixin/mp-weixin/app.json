@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/index",
+    "pages/details/index",
+    "pages/pay/index",
+    "pages/success/index",
+    "pages/nonet/index",
+    "pages/address/address",
+    "pages/remark/index",
+    "pages/my/my",
+    "pages/addOrEditAddress/addOrEditAddress",
+    "pages/historyOrder/historyOrder",
+    "pages/petCommunity/index",
+    "pages/petLogin/index",
+    "pages/petBlogEdit/index",
+    "pages/petBlogDetail/index"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "萌宠之家",
+    "navigationBarBackgroundColor": "#FF8A65",
+    "backgroundColor": "#FFF8F0"
+  },
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,214 @@
+.sky-auth-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+  background: rgba(20, 20, 20, 0.56);
+}
+
+.sky-auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 620rpx;
+  padding: 52rpx 44rpx 40rpx;
+  border-radius: 36rpx;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 24rpx 72rpx rgba(0, 0, 0, 0.22);
+  text-align: center;
+  overflow: hidden;
+}
+
+.sky-auth-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  margin: 0 auto 26rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #24c76b 0%, #07a84f 100%);
+  box-shadow: 0 12rpx 28rpx rgba(7, 168, 79, 0.28);
+}
+
+.sky-auth-badge-error {
+  background: linear-gradient(135deg, #ff8a80 0%, #ef4b3f 100%);
+  box-shadow: 0 12rpx 28rpx rgba(239, 75, 63, 0.25);
+}
+
+.sky-auth-badge-text {
+  color: #ffffff;
+  font-size: 56rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sky-auth-title {
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f2329;
+}
+
+.sky-auth-desc {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #5c6370;
+}
+
+.sky-auth-note {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #8a9099;
+  text-align: left;
+}
+
+.sky-auth-error {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #e5484d;
+  text-align: left;
+}
+
+.sky-auth-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 40rpx;
+}
+
+.sky-auth-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 18rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+}
+
+.sky-auth-btn::after {
+  border: none;
+}
+
+.sky-auth-btn-ghost {
+  background: #f4f5f7;
+  color: #4b5563;
+}
+
+.sky-auth-btn-primary {
+  margin-left: 20rpx;
+  background: linear-gradient(135deg, #ff8a4c 0%, #e95f3c 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 10rpx 24rpx rgba(233, 95, 60, 0.28);
+}
+
+.sky-auth-btn-primary[disabled] {
+  background: #f0b9a8;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.sky-auth-spinner {
+  width: 64rpx;
+  height: 64rpx;
+  margin: 34rpx auto 6rpx;
+  border-radius: 50%;
+  border: 6rpx solid #f0f1f3;
+  border-top-color: #e95f3c;
+  animation: sky-auth-spin 0.8s linear infinite;
+}
+
+@keyframes sky-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sky-auth-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 34rpx;
+}
+
+.sky-auth-avatar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 156rpx;
+  height: 156rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f5f6f8;
+  border: 2rpx dashed #d5d9df;
+  box-sizing: border-box;
+}
+
+.sky-auth-avatar-btn::after {
+  border: none;
+}
+
+.sky-auth-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.sky-auth-avatar-placeholder {
+  color: #8a9099;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.sky-auth-avatar-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8a9099;
+}
+
+.sky-auth-nick-row {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  margin-top: 30rpx;
+  padding: 0 24rpx;
+  border-radius: 18rpx;
+  background: #f7f8fa;
+  border: 2rpx solid #eef0f3;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.sky-auth-nick-label {
+  width: 96rpx;
+  font-size: 28rpx;
+  color: #4b5563;
+}
+
+.sky-auth-nick-input {
+  flex: 1;
+  height: 88rpx;
+  font-size: 28rpx;
+  color: #1f2329;
+  text-align: left;
+}
+
+.sky-auth-nick-ph {
+  color: #b0b6be;
+}

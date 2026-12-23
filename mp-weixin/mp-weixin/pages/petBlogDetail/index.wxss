@@ -1,0 +1,37 @@
+page { background: #FFF8F0; }
+.detail-page { min-height: 100vh; padding-bottom: 170rpx; box-sizing: border-box; background: linear-gradient(180deg, #FFE5D2 0rpx, #FFF8F0 540rpx); }
+.detail-top { padding: 26rpx 30rpx 8rpx; }
+.detail-back { display: inline-block; color: #B76443; font-size: 24rpx; padding: 6rpx 0; }
+.detail-state { margin: 80rpx 30rpx; padding: 80rpx 30rpx; text-align: center; color: #AC8877; font-size: 26rpx; background: rgba(255, 255, 255, .7); border-radius: 28rpx; }
+.detail-error { color: #C25635; }
+.detail-article { margin: 14rpx 26rpx 0; border-radius: 34rpx; overflow: hidden; background: #FFFFFF; border: 2rpx solid #FFE8D8; box-shadow: 0 16rpx 40rpx rgba(168, 120, 86, .13); }
+.detail-cover-wrap { position: relative; }
+.detail-cover { display: block; width: 100%; height: 390rpx; background: #FFEBDD; }
+.detail-cover-badge { position: absolute; left: 24rpx; bottom: 22rpx; padding: 8rpx 20rpx; border-radius: 999rpx; background: rgba(255, 255, 255, .9); color: #B7502D; font-size: 22rpx; font-weight: 700; }
+.detail-cover-tip { position: absolute; right: 22rpx; top: 22rpx; padding: 6rpx 16rpx; border-radius: 999rpx; background: rgba(64, 39, 29, .48); color: #FFFFFF; font-size: 20rpx; }
+.detail-main { padding: 30rpx 28rpx 34rpx; }
+.detail-title { font-size: 39rpx; font-weight: 800; line-height: 54rpx; color: #4A2C21; }
+.detail-author-row { display: flex; align-items: center; margin-top: 24rpx; }
+.detail-avatar { width: 78rpx; height: 78rpx; border-radius: 50%; background: #FFE7D7; flex-shrink: 0; }
+.detail-avatar-default { display: flex; align-items: center; justify-content: center; font-size: 38rpx; color: #D4784F; }
+.detail-author-info { flex: 1; min-width: 0; margin-left: 16rpx; }
+.detail-author-name { font-size: 27rpx; font-weight: 700; color: #5A392A; }
+.detail-time { margin-top: 2rpx; font-size: 21rpx; color: #B19281; }
+.detail-follow-btn { margin: 0 !important; padding: 0 24rpx !important; height: 54rpx !important; line-height: 54rpx !important; border-radius: 999rpx !important; background: #FFF0E4 !important; color: #C35B36 !important; font-size: 22rpx !important; font-weight: 600; }
+.detail-followed { background: #E8F8F2 !important; color: #258A76 !important; }
+.detail-follow-large { padding: 0 36rpx !important; height: 76rpx !important; line-height: 76rpx !important; font-size: 26rpx !important; background: linear-gradient(135deg, #FF9A76, #F26743) !important; color: #FFFFFF !important; }
+.detail-followed.detail-follow-large { background: #E8F8F2 !important; color: #258A76 !important; }
+.detail-follow-btn::after, .detail-like-btn::after { border: none; }
+.detail-content { margin-top: 28rpx; font-size: 27rpx; line-height: 52rpx; color: #5A4034; white-space: pre-wrap; word-break: break-all; }
+.detail-gallery { display: flex; flex-wrap: wrap; margin: 20rpx -8rpx 0; }
+.detail-gallery-item { width: 33.33%; padding: 8rpx; box-sizing: border-box; }
+.detail-gallery-img { display: block; width: 100%; height: 190rpx; border-radius: 20rpx; background: #FFEBDD; }
+.detail-like-row { margin-top: 26rpx; padding: 22rpx; border-radius: 24rpx; background: #FFF7EF; border: 2rpx solid #FFE7D6; }
+.detail-like-title { font-size: 24rpx; font-weight: 700; color: #CD5D39; }
+.detail-liker-list { display: flex; flex-wrap: wrap; margin-top: 14rpx; }
+.detail-liker { display: flex; align-items: center; margin-right: 18rpx; margin-bottom: 10rpx; padding: 6rpx 12rpx 6rpx 6rpx; border-radius: 999rpx; background: #FFFFFF; font-size: 21rpx; color: #7D5C4B; }
+.detail-liker-avatar { width: 36rpx; height: 36rpx; border-radius: 50%; margin-right: 8rpx; font-size: 20rpx; }
+.detail-login-hint { margin-top: 12rpx; font-size: 22rpx; color: #AB8472; }
+.detail-bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; padding: 18rpx 28rpx 28rpx; background: rgba(255, 250, 244, .96); border-top: 2rpx solid #FFE6D5; box-shadow: 0 -8rpx 24rpx rgba(173, 115, 83, .08); }
+.detail-like-btn { flex: 1; margin: 0 18rpx 0 0 !important; height: 80rpx !important; line-height: 80rpx !important; border-radius: 999rpx !important; background: #FFF0E4 !important; color: #C25B36 !important; font-size: 27rpx !important; font-weight: 700; }
+.detail-liked { background: linear-gradient(135deg, #FFE0CB, #FFB88A) !important; color: #B84D28 !important; }

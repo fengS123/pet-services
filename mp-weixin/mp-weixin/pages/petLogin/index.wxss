@@ -1,0 +1,21 @@
+page { background: #FFF8F0; }
+.login-page { min-height: 100vh; box-sizing: border-box; padding: 40rpx 36rpx 60rpx; background: linear-gradient(180deg, #FFE4D2 0%, #FFF8F0 48%, #FFF8F0 100%); }
+.login-hero { display: flex; flex-direction: column; align-items: center; padding-top: 24rpx; }
+.login-logo { width: 128rpx; height: 128rpx; border-radius: 36rpx; box-shadow: 0 12rpx 28rpx rgba(217, 102, 63, .22); }
+.login-brand { margin-top: 16rpx; font-size: 44rpx; font-weight: 800; color: #4A2C21; letter-spacing: 4rpx; }
+.login-sub { margin-top: 4rpx; font-size: 24rpx; color: #A67965; }
+.login-card { margin-top: 42rpx; padding: 42rpx 32rpx 36rpx; border-radius: 36rpx; background: rgba(255, 255, 255, .96); box-shadow: 0 18rpx 48rpx rgba(187, 111, 76, .14); border: 2rpx solid #FFE8D7; }
+.login-title { font-size: 38rpx; font-weight: 800; color: #4A2C21; }
+.login-desc { margin-top: 8rpx; line-height: 40rpx; font-size: 24rpx; color: #A27D6D; }
+.login-field { margin-top: 30rpx; }
+.login-label { display: block; margin-bottom: 12rpx; font-size: 25rpx; font-weight: 600; color: #6C4A3A; }
+.login-input { height: 84rpx; line-height: 84rpx; padding: 0 26rpx; border-radius: 22rpx; background: #FFF4EA; color: #4A2C21; font-size: 28rpx; border: 2rpx solid #FFE2CE; box-sizing: border-box; }
+.login-code-row { display: flex; align-items: center; }
+.login-code-input { flex: 1; min-width: 0; }
+.login-code-btn { margin: 0 0 0 16rpx !important; padding: 0 22rpx !important; height: 84rpx !important; line-height: 84rpx !important; border-radius: 22rpx !important; background: #FFE4D4 !important; color: #C95E38 !important; font-size: 24rpx !important; font-weight: 600; }
+.login-code-btn::after, .login-submit::after { border: none; }
+.login-dev-code { margin-top: 22rpx; padding: 16rpx 22rpx; border-radius: 16rpx; background: #E9FAF5; color: #2D8F7D; font-size: 24rpx; }
+.login-dev-code text { font-size: 31rpx; font-weight: 800; letter-spacing: 6rpx; }
+.login-submit { margin-top: 32rpx; height: 92rpx; line-height: 92rpx; border-radius: 46rpx; background: linear-gradient(135deg, #FF9A76, #F26743) !important; color: #fff !important; font-size: 31rpx; font-weight: 700; box-shadow: 0 12rpx 24rpx rgba(242, 103, 67, .26); }
+.login-tip { margin-top: 22rpx; text-align: center; font-size: 22rpx; color: #B39788; line-height: 36rpx; }
+.login-home-link { display: block; margin-top: 36rpx; text-align: center; color: #B2664A; font-size: 26rpx; }

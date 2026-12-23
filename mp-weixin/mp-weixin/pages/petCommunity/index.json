@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "萌宠社区",
+  "navigationBarBackgroundColor": "#FF8A65",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 120,
+  "usingComponents": {}
+}

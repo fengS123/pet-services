@@ -1,0 +1,147 @@
+/* 萌宠之家管理端增强：全站大图查看器 + 侧边栏社区入口（不改动 Vue 业务代码） */
+(function () {
+  if (window.__petUiEnhanceLoaded) return;
+  window.__petUiEnhanceLoaded = true;
+
+  let box = null, imageEl = null, counterEl = null, thumbsEl = null;
+  let urls = [], currentIndex = 0;
+
+  function initLightbox() {
+    if (box) return;
+    box = document.createElement('div');
+    box.className = 'pet-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', '照片查看器');
+    box.innerHTML = '<div class="pet-lightbox-stage">' +
+      '<button type="button" class="pet-lightbox-close" aria-label="关闭">×</button>' +
+      '<img class="pet-lightbox-image" alt="查看照片">' +
+      '<div class="pet-lightbox-bar">' +
+      '<button type="button" class="pet-lightbox-btn pet-lightbox-prev" aria-label="上一张">‹</button>' +
+      '<div class="pet-lightbox-counter"></div>' +
+      '<button type="button" class="pet-lightbox-btn pet-lightbox-next" aria-label="下一张">›</button>' +
+      '</div>' +
+      '<div class="pet-lightbox-thumbs"></div>' +
+      '<div class="pet-lightbox-hint">滚轮或方向键切换照片 · Esc 关闭</div>' +
+      '</div>';
+    document.body.appendChild(box);
+    imageEl = box.querySelector('.pet-lightbox-image');
+    counterEl = box.querySelector('.pet-lightbox-counter');
+    thumbsEl = box.querySelector('.pet-lightbox-thumbs');
+    box.querySelector('.pet-lightbox-close').addEventListener('click', closeGallery);
+    box.querySelector('.pet-lightbox-prev').addEventListener('click', function () { move(-1); });
+    box.querySelector('.pet-lightbox-next').addEventListener('click', function () { move(1); });
+    thumbsEl.addEventListener('click', function (e) {
+      const t = e.target.closest('.pet-lightbox-thumb');
+      if (t) { currentIndex = Number(t.dataset.index); render(); }
+    });
+    box.addEventListener('click', function (e) { if (e.target === box) closeGallery(); });
+    box.addEventListener('wheel', function (e) {
+      if (!box.classList.contains('open')) return;
+      e.preventDefault();
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) move(e.deltaY > 0 ? 1 : -1);
+      else move(e.deltaX > 0 ? 1 : -1);
+    }, { passive: false });
+    let touchStartX = null;
+    box.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (touchStartX === null || !box.classList.contains('open')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 46) move(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function normalizeGallery(gallery) {
+    if (Array.isArray(gallery)) return gallery.filter(Boolean);
+    return String(gallery || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function openGallery(gallery, current) {
+    initLightbox();
+    urls = normalizeGallery(gallery);
+    if (!urls.length) return;
+    const wanted = current || urls[0];
+    currentIndex = Math.max(0, urls.indexOf(wanted));
+    if (urls.indexOf(wanted) < 0) currentIndex = 0;
+    box.classList.add('open');
+    document.body.classList.add('pet-lightbox-open');
+    render();
+  }
+
+  function closeGallery() {
+    if (!box) return;
+    box.classList.remove('open');
+    document.body.classList.remove('pet-lightbox-open');
+  }
+
+  function move(step) {
+    if (!urls.length) return;
+    currentIndex = (currentIndex + step + urls.length) % urls.length;
+    render();
+  }
+
+  function render() {
+    if (!box || !urls.length) return;
+    imageEl.src = urls[currentIndex];
+    counterEl.textContent = (currentIndex + 1) + ' / ' + urls.length;
+    thumbsEl.innerHTML = urls.map(function (url, i) {
+      return '<img class="pet-lightbox-thumb ' + (i === currentIndex ? 'active' : '') + '" data-index="' + i + '" src="' + url.replace(/"/g, '&quot;') + '" alt="照片 ' + (i + 1) + '">';
+    }).join('');
+    const prev = box.querySelector('.pet-lightbox-prev');
+    const next = box.querySelector('.pet-lightbox-next');
+    prev.style.visibility = urls.length > 1 ? 'visible' : 'hidden';
+    next.style.visibility = urls.length > 1 ? 'visible' : 'hidden';
+    thumbsEl.style.display = urls.length > 1 ? 'flex' : 'none';
+  }
+
+  function openImageFromElement(img) {
+    if (img.closest('.pet-lightbox')) return;
+    if (img.dataset.petNoPreview === '1') return;
+    const galleryAttr = img.dataset.petGallery;
+    const src = img.dataset.petCurrent || img.currentSrc || img.src;
+    if (galleryAttr) { openGallery(galleryAttr, src); return; }
+    const inAdminMain = img.closest('#app .app-main');
+    const isPetConsole = location.pathname.indexOf('pet-admin.html') >= 0;
+    if (!inAdminMain && !isPetConsole) return;
+    if (img.clientWidth < 30 || img.clientHeight < 30) return;
+    if (!src || src.indexOf('data:image') === 0) return;
+    openGallery([src], src);
+  }
+
+  function ensureSidebarEntry() {
+    if (location.pathname.indexOf('pet-admin.html') >= 0) return;
+    const menu = document.querySelector('.sidebar-container .el-menu');
+    if (!menu || menu.querySelector('.pet-sidebar-community')) return;
+    const li = document.createElement('li');
+    li.className = 'el-menu-item pet-sidebar-community';
+    li.innerHTML = '<a href="/pet-admin.html" target="_blank" rel="noopener"><span class="pet-sidebar-emoji">🐾</span>萌宠社区</a>';
+    menu.appendChild(li);
+  }
+
+  function boot() {
+    initLightbox();
+    document.addEventListener('click', function (e) {
+      const img = e.target.closest ? e.target.closest('img') : null;
+      if (!img) return;
+      if (!img.dataset.petGallery && !img.closest('#app .app-main') && location.pathname.indexOf('pet-admin.html') < 0) return;
+      if (img.closest('.pet-lightbox')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openImageFromElement(img);
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (!box || !box.classList.contains('open')) return;
+      if (e.key === 'Escape') closeGallery();
+      else if (e.key === 'ArrowLeft') move(-1);
+      else if (e.key === 'ArrowRight') move(1);
+    });
+    ensureSidebarEntry();
+    const timer = setInterval(ensureSidebarEntry, 1200);
+    setTimeout(function () { clearInterval(timer); }, 30000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.PetLightbox = { open: openGallery, close: closeGallery };
+})();

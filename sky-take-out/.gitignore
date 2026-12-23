@@ -1,0 +1,10 @@
+**/target/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+sky-server/uploads/*
+!sky-server/uploads/avatar/
+sky-server/uploads/avatar/*
+!sky-server/uploads/avatar/pet/

@@ -1,0 +1,37 @@
+# 复制本文件为 application-dev.yml 后填写自己的本地/第三方配置。
+# application-dev.yml 已被 .gitignore 忽略，不要把自己的真实密钥提交到仓库。
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: YOUR_MYSQL_PASSWORD
+
+  # 演示环境把短信验证码放到响应 data 中，便于小程序自动填入；生产环境请改 false 并接入短信服务
+  sms:
+    demo-return-code: true
+
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: YOUR_ALIYUN_ACCESS_KEY_ID
+    access-key-secret: YOUR_ALIYUN_ACCESS_KEY_SECRET
+    bucket-name: your-bucket-name
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: YOUR_REDIS_PASSWORD
+    database: 0
+
+  wechat:
+    appid: YOUR_WECHAT_APPID
+    secret: YOUR_WECHAT_APP_SECRET
+    mchid: YOUR_MERCHANT_ID
+    mchSerialNo: YOUR_MERCHANT_SERIAL_NO
+    privateKeyFilePath: classpath:private.pem
+    apiV3Key: YOUR_API_V3_KEY
+    notifyUrl: https://your-domain.example.com/wechat/notify
+    weChatPayCertFilePath: classpath:we-chat-pay-cert.pem
+    refundNotifyUrl: https://your-domain.example.com/wechat/refund-notify

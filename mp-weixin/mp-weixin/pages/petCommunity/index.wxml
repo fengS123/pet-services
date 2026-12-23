@@ -1,0 +1,200 @@
+<view class="pc-page">
+  <view class="pc-hero">
+    <view class="pc-hero-top">
+      <image class="pc-logo" src="../../static/logo_ruiji.png" mode="aspectFit"></image>
+      <view class="pc-hero-brand">
+        <view class="pc-brand">萌宠之家</view>
+        <view class="pc-brand-sub">PET FAMILY · 毛孩子的第二个家</view>
+      </view>
+      <view wx:if="{{user}}" class="pc-user-chip">🐾 {{user.nickName}}</view>
+    </view>
+    <view class="pc-hero-title">萌宠社区</view>
+    <view class="pc-hero-desc">发现附近好店 · 分享养宠日常 · 领取专属福利</view>
+    <view class="pc-hero-actions">
+      <button wx:if="{{user}}" class="pc-ghost-btn" bindtap="logout">退出登录</button>
+      <button wx:else class="pc-ghost-btn pc-solid-btn" bindtap="goLogin">手机号登录 / 注册</button>
+    </view>
+  </view>
+
+  <scroll-view class="pc-tabs" scroll-x="true" show-scrollbar="false">
+    <view class="pc-tabs-inner">
+      <view class="pc-tab {{tab === 'hot' ? 'pc-tab-active' : ''}}" data-tab="hot" bindtap="switchTab">🐾 人气探店</view>
+      <view class="pc-tab {{tab === 'shops' ? 'pc-tab-active' : ''}}" data-tab="shops" bindtap="switchTab">📍 附近门店</view>
+      <view class="pc-tab {{tab === 'vouchers' ? 'pc-tab-active' : ''}}" data-tab="vouchers" bindtap="switchTab">🎟 专属优惠</view>
+      <view class="pc-tab {{tab === 'feed' ? 'pc-tab-active' : ''}}" data-tab="feed" bindtap="switchTab">💌 关注动态</view>
+      <view class="pc-tab {{tab === 'me' ? 'pc-tab-active' : ''}}" data-tab="me" bindtap="switchTab">🐶 签到中心</view>
+    </view>
+  </scroll-view>
+
+  <!-- 人气探店排行榜 -->
+  <view wx:if="{{tab === 'hot'}}" class="pc-section">
+    <view class="pc-section-head">
+      <view>
+        <view class="pc-section-title">毛孩子的探店日记</view>
+        <view class="pc-section-sub">看看其他铲屎官都在哪里遛娃</view>
+      </view>
+      <button class="pc-pill-btn" bindtap="goBlogEdit">＋ 发布笔记</button>
+    </view>
+    <view wx:if="{{loadingHot}}" class="pc-empty">正在寻找有趣的小店...</view>
+    <view wx:elif="{{!hotList.length}}" class="pc-empty">还没有探店笔记，来发布第一篇吧 🐾</view>
+    <block wx:else>
+      <view wx:for="{{hotList}}" wx:key="id" class="pc-blog-card">
+        <navigator class="pc-blog-link" url="/pages/petBlogDetail/index?id={{item.id}}">
+          <view class="pc-blog-cover-wrap">
+            <image class="pc-blog-cover" src="{{item.cover}}" mode="aspectFill"></image>
+            <view wx:if="{{item.imageCount > 1}}" class="pc-photo-count">📷 {{item.imageCount}}张</view>
+          </view>
+          <view class="pc-blog-body">
+            <view class="pc-blog-title">{{item.title}}</view>
+            <view class="pc-blog-excerpt">{{item.excerpt}}</view>
+            <view class="pc-blog-meta">
+              <image wx:if="{{item.icon}}" class="pc-avatar" src="{{item.icon}}" mode="aspectFill"></image>
+              <text class="pc-author">{{item.authorName}}</text>
+              <text class="pc-liked">♥ {{item.liked || 0}}</text>
+            </view>
+          </view>
+        </navigator>
+        <view class="pc-blog-foot">
+          <text class="pc-hash"># {{item.timeText}}</text>
+          <button class="pc-follow-btn {{item.followed ? 'pc-followed' : ''}}" data-id="{{item.userId}}" bindtap="followAuthor">{{item.followed ? '已关注' : '+ 关注'}}</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 附近门店 GEO -->
+  <view wx:if="{{tab === 'shops'}}" class="pc-section">
+    <view class="pc-section-head">
+      <view>
+        <view class="pc-section-title">附近萌宠好店</view>
+        <view class="pc-section-sub">基于 GEO 距离排序 · 5km 内的宠物服务</view>
+      </view>
+    </view>
+    <view class="pc-location-tip">📍 当前定位：北京 · 西单（演示坐标），按距离由近到远</view>
+    <view wx:if="{{loadingShops}}" class="pc-empty">正在寻找附近的宠物理发店...</view>
+    <view wx:elif="{{!shopList.length}}" class="pc-empty">附近暂时没有门店，稍后再来看看吧</view>
+    <block wx:else>
+      <view wx:for="{{shopList}}" wx:key="id" class="pc-shop-card">
+        <view class="pc-shop-top">
+          <view class="pc-shop-name">{{item.name}}</view>
+          <view class="pc-type-tag">{{item.typeName}}</view>
+        </view>
+        <view class="pc-shop-address">📍 {{item.address}}</view>
+        <view class="pc-shop-meta">
+          <text class="pc-score">★ {{item.scoreText}}</text>
+          <text>￥{{item.avgPrice}}/人</text>
+          <text wx:if="{{item.distanceText}}" class="pc-distance">距您 {{item.distanceText}}</text>
+        </view>
+        <view class="pc-shop-open">🕘 营业时间 {{item.openHours}}</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 优惠券秒杀 -->
+  <view wx:if="{{tab === 'vouchers'}}" class="pc-section">
+    <view class="pc-section-head">
+      <view>
+        <view class="pc-section-title">萌宠专属优惠</view>
+        <view class="pc-section-sub">限量秒杀 · 先到先得</view>
+      </view>
+      <view class="pc-paw-count">🐾</view>
+    </view>
+    <view wx:if="{{loadingVouchers}}" class="pc-empty">正在加载今日福利...</view>
+    <view wx:elif="{{!voucherList.length}}" class="pc-empty">暂时没有优惠券，晚点再来看看吧</view>
+    <block wx:else>
+      <view wx:for="{{voucherList}}" wx:key="id" class="pc-voucher-card {{item.type === 1 ? 'pc-voucher-seckill' : ''}}">
+        <view class="pc-voucher-price"><text class="pc-yen">¥</text>{{item.payText}}</view>
+        <view class="pc-voucher-body">
+          <view class="pc-voucher-title">{{item.title}}</view>
+          <view class="pc-voucher-sub">{{item.subTitle}}</view>
+          <view class="pc-voucher-shop">{{item.shopName}}</view>
+          <view wx:if="{{item.type === 1}}" class="pc-voucher-stock">剩余 {{item.stock}} 张 · 截止 {{item.endText}}</view>
+        </view>
+        <view class="pc-voucher-actions">
+          <view class="pc-voucher-actual">可抵 ¥{{item.actualText}}</view>
+          <button wx:if="{{item.type === 1}}" class="pc-seckill-btn" loading="{{buyingId === item.id}}" data-id="{{item.id}}" bindtap="buyVoucher">立即秒杀</button>
+          <view wx:else class="pc-voucher-normal">到店可用</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 关注 Feed 流 -->
+  <view wx:if="{{tab === 'feed'}}" class="pc-section">
+    <view class="pc-section-head">
+      <view>
+        <view class="pc-section-title">关注动态</view>
+        <view class="pc-section-sub">你关注的萌宠达人都在这里</view>
+      </view>
+      <button class="pc-pill-btn pc-refresh-btn" bindtap="loadFeed">刷新</button>
+    </view>
+    <view wx:if="{{!user}}" class="pc-login-callout">
+      <view class="pc-login-callout-text">登录后关注喜欢的萌宠达人，探店笔记会推送到这里</view>
+      <button class="pc-pill-btn" bindtap="goLogin">去登录</button>
+    </view>
+    <block wx:else>
+      <view wx:if="{{loadingFeed && !feedList.length}}" class="pc-empty">正在刷新关注动态...</view>
+      <view wx:elif="{{!feedList.length}}" class="pc-empty">关注流还是空的 😺<br/>去「人气探店」关注几位达人吧</view>
+      <block wx:else>
+        <view wx:for="{{feedList}}" wx:key="id" class="pc-blog-card pc-feed-card">
+          <navigator class="pc-blog-link" url="/pages/petBlogDetail/index?id={{item.id}}">
+            <view class="pc-blog-cover-wrap">
+              <image class="pc-blog-cover" src="{{item.cover}}" mode="aspectFill"></image>
+              <view wx:if="{{item.imageCount > 1}}" class="pc-photo-count">📷 {{item.imageCount}}张</view>
+            </view>
+            <view class="pc-blog-body">
+              <view class="pc-blog-title">{{item.title}}</view>
+              <view class="pc-blog-excerpt">{{item.excerpt}}</view>
+              <view class="pc-blog-meta">
+                <image wx:if="{{item.icon}}" class="pc-avatar" src="{{item.icon}}" mode="aspectFill"></image>
+                <text class="pc-author">{{item.authorName}}</text>
+                <text class="pc-liked">♥ {{item.liked || 0}}</text>
+              </view>
+            </view>
+          </navigator>
+          <view class="pc-blog-foot">
+            <text class="pc-hash"># {{item.timeText}}</text>
+          </view>
+        </view>
+      </block>
+      <view class="pc-feed-end">{{feedFinished ? '已经到底啦，去人气探店发现更多达人吧' : '上拉加载更多'}}</view>
+    </block>
+  </view>
+
+  <!-- 签到与个人中心 -->
+  <view wx:if="{{tab === 'me'}}" class="pc-section">
+    <view wx:if="{{user}}" class="pc-profile-card">
+      <image wx:if="{{user.icon}}" class="pc-profile-avatar" src="{{user.icon}}" mode="aspectFill"></image>
+      <view wx:else class="pc-profile-avatar pc-avatar-placeholder">🐾</view>
+      <view class="pc-profile-main">
+        <view class="pc-profile-name">{{user.nickName}}</view>
+        <view class="pc-profile-id">铲屎官 ID：{{user.id}}</view>
+      </view>
+    </view>
+    <view wx:else class="pc-login-callout">
+      <view class="pc-login-callout-text">登录后可使用每日签到、发布笔记和优惠券秒杀</view>
+      <button class="pc-pill-btn" bindtap="goLogin">手机号登录</button>
+    </view>
+
+    <view class="pc-me-grid">
+      <view class="pc-me-card">
+        <view class="pc-me-icon">📅</view>
+        <view class="pc-me-label">连续签到</view>
+        <view class="pc-me-num">{{signCount}}<text> 天</text></view>
+        <view class="pc-me-hint">Redis BitMap 记录每一天</view>
+        <button class="pc-pill-btn pc-sign-btn" loading="{{loadingSign}}" bindtap="sign">今日签到</button>
+      </view>
+      <view class="pc-me-card">
+        <view class="pc-me-icon">👀</view>
+        <view class="pc-me-label">今日 UV</view>
+        <view class="pc-me-num">{{uv}}<text> 位</text></view>
+        <view class="pc-me-hint">HyperLogLog 去重访客</view>
+        <button class="pc-pill-btn pc-sign-btn" bindtap="loadUv">刷新 UV</button>
+      </view>
+    </view>
+
+    <navigator class="pc-action-row" url="/pages/petBlogEdit/index">✏️ 发布探店笔记 <text class="pc-action-arrow">›</text></navigator>
+    <navigator class="pc-action-row" url="/pages/my/my">📦 我的订单与地址 <text class="pc-action-arrow">›</text></navigator>
+    <view class="pc-footer-note">萌宠之家 · 用专业和爱陪伴每一位毛孩子</view>
+  </view>
+</view>

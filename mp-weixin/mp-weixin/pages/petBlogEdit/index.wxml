@@ -1,0 +1,45 @@
+<view class="edit-page">
+  <view class="edit-hero">
+    <view class="edit-back" bindtap="goBack">← 返回萌宠社区</view>
+    <image class="edit-hero-logo" src="../../static/logo_ruiji.png" mode="aspectFit"></image>
+    <view class="edit-hero-title">记录毛孩子的美好时光</view>
+    <view class="edit-hero-sub">分享一次洗护、一份狗粮，或者一个暖心的日常</view>
+  </view>
+
+  <view wx:if="{{!hasToken}}" class="edit-login-tip">
+    <view>登录后才能发布探店笔记，让大家看到你的推荐</view>
+    <button class="edit-login-btn" bindtap="goLogin">手机号登录</button>
+  </view>
+
+  <view class="edit-card">
+    <view class="edit-label">笔记标题</view>
+    <input class="edit-input" placeholder="给笔记起个吸引人的标题吧" maxlength="40" value="{{title}}" bindinput="onTitleInput"></input>
+
+    <view class="edit-label">分享你的养宠故事</view>
+    <textarea class="edit-textarea" placeholder="记录这次宠物理发、上门洗澡或选购狗粮的体验..." maxlength="1000" value="{{content}}" bindinput="onContentInput" auto-height="true"></textarea>
+    <view class="edit-count">{{content.length}} / 1000</view>
+
+    <view class="edit-label">关联门店</view>
+    <picker range="{{shopNames}}" value="{{shopIndex}}" bindchange="onShopChange">
+      <view class="edit-picker">{{selectedShopName || '选择门店'}} <text class="edit-picker-arrow">⌄</text></view>
+    </picker>
+
+    <view class="edit-label">选择配图</view>
+    <view class="edit-presets">
+      <view wx:for="{{presetImages}}" wx:key="url" class="edit-preset {{images[0] === item.url ? 'edit-preset-active' : ''}}" data-url="{{item.url}}" bindtap="choosePreset">
+        <image class="edit-preset-img" src="{{item.url}}" mode="aspectFill"></image>
+        <view class="edit-preset-name">{{item.name}}</view>
+      </view>
+    </view>
+
+    <button class="edit-upload-btn" loading="{{uploading}}" bindtap="chooseImage">＋ 上传自己的照片（{{images.length}}/3）</button>
+    <view wx:if="{{images.length}}" class="edit-images">
+      <view wx:for="{{images}}" wx:key="*this" class="edit-image-wrap">
+        <image class="edit-image" src="{{item}}" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+
+  <button class="edit-submit" loading="{{submitting}}" bindtap="submit">发布探店笔记 🐾</button>
+  <view class="edit-footnote">萌宠之家 · 分享让养宠更简单</view>
+</view>
