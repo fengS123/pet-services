@@ -134,8 +134,8 @@
 
   function clearOldPwaCacheOnce() {
     try {
-      if (localStorage.getItem('petUiCacheVersion') === 'pet12') return;
-      localStorage.setItem('petUiCacheVersion', 'pet12');
+      if (localStorage.getItem('petUiCacheVersion') === 'pet13') return;
+      localStorage.setItem('petUiCacheVersion', 'pet13');
     } catch (e) { return; }
     if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -372,6 +372,43 @@
         refreshDashboard(true);
       }, 700);
     });
+    // 分类/员工状态切换：确认后先同步当前行的 status，状态列和操作按钮文字一起立即变化。
+    let pendingStatusRow = null;
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest && e.target.closest('.el-table__body button');
+      if (!trigger) return;
+      const label = (trigger.innerText || '').trim();
+      if (label !== '禁用' && label !== '启用') return;
+      const row = trigger.closest('tr');
+      const tbody = row && row.parentNode;
+      if (!tbody) return;
+      const rows = Array.prototype.filter.call(tbody.children, function (n) { return n.tagName === 'TR'; });
+      const index = rows.indexOf(row);
+      const host = document.querySelector('.app-main .dashboard-container');
+      const vm = host && host.__vue__;
+      if (!vm || !Array.isArray(vm.tableData) || index < 0 || index >= vm.tableData.length) return;
+      pendingStatusRow = {
+        vm: vm,
+        index: index,
+        rowId: vm.tableData[index].id,
+        nextStatus: label === '禁用' ? 0 : 1,
+        at: Date.now()
+      };
+    }, true);
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest && e.target.closest('.el-message-box__btns button');
+      if (!btn || !pendingStatusRow) return;
+      const box = btn.closest('.el-message-box');
+      if (!box || box.innerText.indexOf('状态') < 0) return;
+      const pending = pendingStatusRow;
+      pendingStatusRow = null;
+      if (Date.now() - pending.at > 30000) return;
+      const targetRow = pending.vm.tableData && pending.vm.tableData[pending.index];
+      if (!targetRow || targetRow.id !== pending.rowId) return;
+      // 乐观更新行数据，Vue 会同时重绘“状态”列和“禁用/启用”按钮文字；接口失败时 1.2 秒后重新读取服务端数据恢复。
+      targetRow.status = pending.nextStatus;
+      setTimeout(function () { refreshActiveAdminList(); }, 1200);
+    }, true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
